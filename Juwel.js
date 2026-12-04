@@ -1,10 +1,10 @@
-// ★ AUTO COOKIE: Start Command যা-ই হোক (node Juwel.js / npm start), গার্ডিয়ান নিজে চালু হয়ে বটকে চালাবে
-if (!process.env.JUWEL_GUARDED) {
+// ★ AUTO COOKIE: Start Command যা-ই হোক (node siyam.js / npm start), গার্ডিয়ান নিজে চালু হয়ে বটকে চালাবে
+if (!process.env.siyam_GUARDED) {
   let _g = null;
   try { _g = require("./guardian/start.js"); } catch (e) { console.log("[guardian] চালু করা যায়নি, বট সরাসরি চালু হচ্ছে:", e && e.message); }
   if (_g && _g.started) return; // গার্ডিয়ান বট চালিয়ে দিয়েছে; এই প্রসেসে আর কিছু করার নেই
 }
-require("./JuwelKeepalive"); // <-- Keep-alive (Render ঘুমিয়ে যাওয়া ঠেকায়)
+require("./siyamKeepalive"); // <-- Keep-alive (Render ঘুমিয়ে যাওয়া ঠেকায়)
 const { spawn } = require("child_process");
 const path = require("path");
 const BDBotTeam = (() => { try { return require("./BDBotTeam"); } catch (e) { return null; } })();
@@ -351,7 +351,7 @@ function startBot() {
     stdio: "inherit",
     env: {
       ...process.env,
-      JUWEL_MEMGUARD_CHILD: "1"
+      siyam_MEMGUARD_CHILD: "1"
     }
   });
 
@@ -433,5 +433,5 @@ process.on("exit", () => {
 
 runPreflight();     // <-- নতুন যোগ: কুকি + কোড চেক
 startBot();
-showBanner();       // <-- নতুন যোগ: Jewel Chat Bot ব্যানার
+showBanner();       // <-- নতুন যোগ: siyam Chat Bot ব্যানার
 startMonitorTimer(); // <-- নতুন যোগ: বারবার স্ট্যাটাস দেখাবে

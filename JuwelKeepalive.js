@@ -1,9 +1,9 @@
 /**
  * Credit: 乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐
  *
- * JuwelKeepalive.js — Juwel.js-এর একদম প্রথম লাইনে শুধু এটা যোগ করুন:
+ * siyamKeepalive.js — siyam.js-এর একদম প্রথম লাইনে শুধু এটা যোগ করুন:
  *
- *     require("./JuwelKeepalive");
+ *     require("./siyamKeepalive");
  *
  * কাজ (সব অটো):
  *  - Render-এর PORT-এ ছোট health সার্ভার তোলে
@@ -14,8 +14,8 @@
 const https = require("https");
 const http = require("http");
 
-if (!global.__juwelKeepAlive) {
-  global.__juwelKeepAlive = true;
+if (!global.__siyamKeepAlive) {
+  global.__siyamKeepAlive = true;
 
   const PORT = Number(process.env.PORT) || 3000;
   const INTERVAL_MS = Number(process.env.KEEPALIVE_INTERVAL_MS) || 4 * 60 * 1000;
@@ -44,7 +44,7 @@ if (!global.__juwelKeepAlive) {
     };
   }
   const STATUS_HTML = `<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>MR JUWEL • Uptime</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>MR siyam • Uptime</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;color:#fff;
@@ -76,7 +76,7 @@ h1{font-size:15px;letter-spacing:2px;opacity:.85;margin-bottom:16px}
 <div class="row"><span>চালু হয়েছে</span><span id="st">-</span></div>
 <div class="row"><span>সেভ হচ্ছে</span><span id="sv">-</span></div>
 <div class="row"><span>আগের আপটাইম</span><span id="rs">-</span></div>
-<div class="ft">MR JUWEL</div></div>
+<div class="ft">MR siyam</div></div>
 <script>
 var D={online:false,startedAt:0,now:Date.now()},off=0;
 function p(n){return String(n).padStart(2,"0")}

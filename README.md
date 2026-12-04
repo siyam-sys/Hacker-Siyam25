@@ -87,9 +87,9 @@
   <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12,14,18,24&height=240&section=header&text=RIYA%20CHAT%20BOT&fontSize=62&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=Ultra%20Premium%20Messenger%20Automation%20System&descSize=20&descAlignY=58" width="100%"/>
 </p>
 
-<!-- ═══════════════ LOGO: Mirai + Goat + JUWEL / MR JUWEL BOT ═══════════════ -->
+<!-- ═══════════════ LOGO: Mirai + Goat + siyam / MR siyam BOT ═══════════════ -->
 <p align="center">
-  <img src="assets/juwel-logo.svg" alt="Mirai + Goat — JUWEL — MR JUWEL BOT" width="640"/>
+  <img src="assets/siyam-logo.svg" alt="Mirai + Goat — siyam — MR siyam BOT" width="640"/>
 </p>
 
 <h1 align="center">𝚁𝙸𝚈𝙰</h1>
@@ -122,7 +122,7 @@
   <img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=6&section=header" width="60%"/>
 </p>
 <p align="center">
-  <img src="assets/juwel-photo-float.svg" width="100%" />
+  <img src="assets/siyam-photo-float.svg" width="100%" />
 </p>
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=20,11,6&height=6&section=header" width="60%"/>
@@ -130,7 +130,7 @@
 
 <!-- VISITOR -->
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=MR-JUWEL-CHAT-BOT2026&label=VISITORS&color=ff00cc&style=for-the-badge" />
+  <img src="https://komarev.com/ghpvc/?username=MR-siyam-CHAT-BOT2026&label=VISITORS&color=ff00cc&style=for-the-badge" />
 </p>
 
 ---
@@ -171,12 +171,12 @@
 
 <h2 align="center">⚙️ কীভাবে চালু করবেন</h2>
 
-<h3 align="center">📂 <code>config.json</code> ফাইল খুলুন → একদম নিচে <code>JUWEL_ALERT</code> অংশে</h3>
+<h3 align="center">📂 <code>config.json</code> ফাইল খুলুন → একদম নিচে <code>siyam_ALERT</code> অংশে</h3>
 
 <h3 align="center">👇 এই দুই জায়গায় <b>বট ফাদারের টোকেন</b> আর <b>আপনার ইউজার আইডি (Chat ID)</b> দিন 👇</h3>
 
 ```json
-"JUWEL_ALERT": {
+"siyam_ALERT": {
     "TG_TOKEN": "এখানে বট ফাদারের টোকেন দিন",
     "TG_CHAT": "এখানে আপনার টেলিগ্রাম ইউজার আইডি (Chat ID) দিন"
 }
@@ -185,9 +185,9 @@
 <h3 align="center">🤖 টোকেন কোথায় পাবেন? — Telegram-এ <b>@BotFather</b> থেকে বট বানালেই টোকেন দেবে</h3>
 <h3 align="center">🆔 ইউজার আইডি কোথায় পাবেন? — নিজের বটকে একবার <code>/start</code> দিন, তারপর <b>@userinfobot</b> থেকে আপনার আইডি নিন</h3>
 
-<h2 align="center">✅ এরপর বট চালিয়ে <code>juwelalert test</code> দিন — Telegram-এ টেস্ট নোটিশ আসবে</h2>
+<h2 align="center">✅ এরপর বট চালিয়ে <code>siyamalert test</code> দিন — Telegram-এ টেস্ট নোটিশ আসবে</h2>
 
-> ⚠️ **নিরাপত্তা:** টোকেন কখনো পাবলিক GitHub-এ কমিট করবেন না। রিপো প্রাইভেট রাখুন, অথবা হোস্টের **Environment Variables**-এ `JUWEL_TG_TOKEN` ও `JUWEL_TG_CHAT` দিন।
+> ⚠️ **নিরাপত্তা:** টোকেন কখনো পাবলিক GitHub-এ কমিট করবেন না। রিপো প্রাইভেট রাখুন, অথবা হোস্টের **Environment Variables**-এ `siyam_TG_TOKEN` ও `siyam_TG_CHAT` দিন।
 
 ---
 
@@ -200,12 +200,12 @@
 
 <p align="center">
   <a href="https://wa.me/8801943488192?text=Assalamualaikum%20Admin%20Need%20Help%20Please"><img src="assets/whatsapp.svg" alt="WhatsApp" width="240"/></a>
-  <a href="https://t.me/mrjuwel2025"><img src="assets/telegram.svg" alt="Telegram" width="240"/></a>
+  <a href="https://t.me/mrsiyam2025"><img src="assets/telegram.svg" alt="Telegram" width="240"/></a>
   <a href="https://t.me/bdbotteam2"><img src="assets/telegram-group.svg" alt="Telegram Group" width="240"/></a>
-  <a href="https://fb.com/mrjuwel777"><img src="assets/facebook.svg" alt="Facebook" width="240"/></a>
+  <a href="https://fb.com/mrsiyam777"><img src="assets/facebook.svg" alt="Facebook" width="240"/></a>
 </p>
 <p align="center">
-  <a href="mailto:mrjuwel315@gmail.com"><img src="assets/gmail.svg" alt="Gmail" width="240"/></a>
+  <a href="mailto:mrsiyam315@gmail.com"><img src="assets/gmail.svg" alt="Gmail" width="240"/></a>
   <a href="https://www.youtube.com/@BdBotTame"><img src="assets/youtube.svg" alt="YouTube" width="240"/></a>
   <a href="https://m.me/j/bUq30eov7FMa149R/?send_source=gc%3Acopy_invite_link_t"><img src="assets/messenger-group.svg" alt="Messenger Support Group" width="300"/></a>
 </p>
@@ -218,8 +218,8 @@
 <h3 align="center">মাত্র ৩টা কমান্ডে বট চালু 👇</h3>
 
 ```bash
-git clone https://github.com/BD-BOT-TEAM-444/MR-JUWEL.git
-cd MR-JUWEL
+git clone https://github.com/BD-BOT-TEAM-444/MR-siyam.git
+cd MR-siyam
 npm install && npm start
 ```
 
@@ -234,10 +234,10 @@ npm install && npm start
 <summary><b>☁️ Render-এ Deploy</b> — ক্লিক করে দেখুন</summary>
 
 1. [render.com](https://render.com)-এ লগইন করে **New +** → **Web Service** চাপুন
-2. GitHub রিপো `BD-BOT-TEAM-444/MR-JUWEL` কানেক্ট করুন
+2. GitHub রিপো `BD-BOT-TEAM-444/MR-siyam` কানেক্ট করুন
 3. **Build Command:** `npm install`
 4. **Start Command:** `npm start`
-5. **Environment Variables**-এ দিন (দরকার হলে): `JUWEL_TG_TOKEN`, `JUWEL_TG_CHAT`
+5. **Environment Variables**-এ দিন (দরকার হলে): `siyam_TG_TOKEN`, `siyam_TG_CHAT`
 6. **Create Web Service** চাপুন — বট নিজেই সারাক্ষণ জেগে থাকবে, UptimeRobot লাগবে না
 
 </details>
@@ -246,7 +246,7 @@ npm install && npm start
 <summary><b>🚆 Railway-তে Deploy</b></summary>
 
 1. [railway.app](https://railway.app)-এ লগইন করে **New Project** → **Deploy from GitHub repo** চাপুন
-2. রিপো `BD-BOT-TEAM-444/MR-JUWEL` সিলেক্ট করুন
+2. রিপো `BD-BOT-TEAM-444/MR-siyam` সিলেক্ট করুন
 3. **Settings** → **Start Command:** `npm start`
 4. **Variables** ট্যাবে দরকারি Environment Variables দিন
 5. Deploy শেষ হলে **Logs** দেখে নিশ্চিত হন বট লগইন করেছে
@@ -293,28 +293,28 @@ npm install && npm start
 <h1 align="center">📊 GITHUB STATS</h1>
 
 <p align="center">
-  <a href="https://github.com/BD-BOT-TEAM-444/MR-JUWEL/stargazers"><img src="https://img.shields.io/github/stars/BD-BOT-TEAM-444/MR-JUWEL?style=for-the-badge&logo=github&color=ffd200" alt="Stars"/></a>
-  <a href="https://github.com/BD-BOT-TEAM-444/MR-JUWEL/network/members"><img src="https://img.shields.io/github/forks/BD-BOT-TEAM-444/MR-JUWEL?style=for-the-badge&logo=github&color=00c6ff" alt="Forks"/></a>
-  <a href="https://github.com/BD-BOT-TEAM-444/MR-JUWEL/watchers"><img src="https://img.shields.io/github/watchers/BD-BOT-TEAM-444/MR-JUWEL?style=for-the-badge&logo=github&color=a855f7" alt="Watchers"/></a>
+  <a href="https://github.com/BD-BOT-TEAM-444/MR-siyam/stargazers"><img src="https://img.shields.io/github/stars/BD-BOT-TEAM-444/MR-siyam?style=for-the-badge&logo=github&color=ffd200" alt="Stars"/></a>
+  <a href="https://github.com/BD-BOT-TEAM-444/MR-siyam/network/members"><img src="https://img.shields.io/github/forks/BD-BOT-TEAM-444/MR-siyam?style=for-the-badge&logo=github&color=00c6ff" alt="Forks"/></a>
+  <a href="https://github.com/BD-BOT-TEAM-444/MR-siyam/watchers"><img src="https://img.shields.io/github/watchers/BD-BOT-TEAM-444/MR-siyam?style=for-the-badge&logo=github&color=a855f7" alt="Watchers"/></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/BD-BOT-TEAM-444/MR-JUWEL/issues"><img src="https://img.shields.io/github/issues/BD-BOT-TEAM-444/MR-JUWEL?style=for-the-badge&color=ff4d4d" alt="Issues"/></a>
-  <a href="https://github.com/BD-BOT-TEAM-444/MR-JUWEL/pulls"><img src="https://img.shields.io/github/issues-pr/BD-BOT-TEAM-444/MR-JUWEL?style=for-the-badge&color=ffaa00" alt="Pull Requests"/></a>
-  <a href="https://github.com/BD-BOT-TEAM-444/MR-JUWEL/graphs/contributors"><img src="https://img.shields.io/github/contributors/BD-BOT-TEAM-444/MR-JUWEL?style=for-the-badge&color=00e676" alt="Contributors"/></a>
+  <a href="https://github.com/BD-BOT-TEAM-444/MR-siyam/issues"><img src="https://img.shields.io/github/issues/BD-BOT-TEAM-444/MR-siyam?style=for-the-badge&color=ff4d4d" alt="Issues"/></a>
+  <a href="https://github.com/BD-BOT-TEAM-444/MR-siyam/pulls"><img src="https://img.shields.io/github/issues-pr/BD-BOT-TEAM-444/MR-siyam?style=for-the-badge&color=ffaa00" alt="Pull Requests"/></a>
+  <a href="https://github.com/BD-BOT-TEAM-444/MR-siyam/graphs/contributors"><img src="https://img.shields.io/github/contributors/BD-BOT-TEAM-444/MR-siyam?style=for-the-badge&color=00e676" alt="Contributors"/></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/BD-BOT-TEAM-444/MR-JUWEL/commits/main"><img src="https://img.shields.io/github/commit-activity/m/BD-BOT-TEAM-444/MR-JUWEL?style=for-the-badge&color=00b2ff" alt="Commit Activity"/></a>
-  <a href="https://github.com/BD-BOT-TEAM-444/MR-JUWEL/commits/main"><img src="https://img.shields.io/github/last-commit/BD-BOT-TEAM-444/MR-JUWEL?style=for-the-badge&color=ff00cc" alt="Last Commit"/></a>
-  <img src="https://img.shields.io/github/repo-size/BD-BOT-TEAM-444/MR-JUWEL?style=for-the-badge&color=7c4dff" alt="Repo Size"/>
-  <img src="https://img.shields.io/github/languages/top/BD-BOT-TEAM-444/MR-JUWEL?style=for-the-badge&color=f7df1e" alt="Top Language"/>
-  <img src="https://img.shields.io/github/languages/count/BD-BOT-TEAM-444/MR-JUWEL?style=for-the-badge&color=00ffa3" alt="Languages"/>
+  <a href="https://github.com/BD-BOT-TEAM-444/MR-siyam/commits/main"><img src="https://img.shields.io/github/commit-activity/m/BD-BOT-TEAM-444/MR-siyam?style=for-the-badge&color=00b2ff" alt="Commit Activity"/></a>
+  <a href="https://github.com/BD-BOT-TEAM-444/MR-siyam/commits/main"><img src="https://img.shields.io/github/last-commit/BD-BOT-TEAM-444/MR-siyam?style=for-the-badge&color=ff00cc" alt="Last Commit"/></a>
+  <img src="https://img.shields.io/github/repo-size/BD-BOT-TEAM-444/MR-siyam?style=for-the-badge&color=7c4dff" alt="Repo Size"/>
+  <img src="https://img.shields.io/github/languages/top/BD-BOT-TEAM-444/MR-siyam?style=for-the-badge&color=f7df1e" alt="Top Language"/>
+  <img src="https://img.shields.io/github/languages/count/BD-BOT-TEAM-444/MR-siyam?style=for-the-badge&color=00ffa3" alt="Languages"/>
 </p>
 
 <p align="center">
-  <a href="https://github.com/BD-BOT-TEAM-444/MR-JUWEL">
-    <img src="https://github-readme-stats.vercel.app/api/pin/?username=BD-BOT-TEAM-444&repo=MR-JUWEL&theme=tokyonight&hide_border=true"/>
+  <a href="https://github.com/BD-BOT-TEAM-444/MR-siyam">
+    <img src="https://github-readme-stats.vercel.app/api/pin/?username=BD-BOT-TEAM-444&repo=MR-siyam&theme=tokyonight&hide_border=true"/>
   </a>
 </p>
 
@@ -328,8 +328,8 @@ npm install && npm start
 <h1 align="center">🌟 STAR HISTORY</h1>
 
 <p align="center">
-  <a href="https://star-history.com/#BD-BOT-TEAM-444/MR-JUWEL&Date">
-    <img src="https://api.star-history.com/svg?repos=BD-BOT-TEAM-444/MR-JUWEL&type=Date" alt="Star History Chart" width="85%"/>
+  <a href="https://star-history.com/#BD-BOT-TEAM-444/MR-siyam&Date">
+    <img src="https://api.star-history.com/svg?repos=BD-BOT-TEAM-444/MR-siyam&type=Date" alt="Star History Chart" width="85%"/>
   </a>
 </p>
 
@@ -338,8 +338,8 @@ npm install && npm start
 <h1 align="center">🤝 CONTRIBUTORS</h1>
 
 <p align="center">
-  <a href="https://github.com/BD-BOT-TEAM-444/MR-JUWEL/graphs/contributors">
-    <img src="https://contrib.rocks/image?repo=BD-BOT-TEAM-444/MR-JUWEL" alt="Contributors"/>
+  <a href="https://github.com/BD-BOT-TEAM-444/MR-siyam/graphs/contributors">
+    <img src="https://contrib.rocks/image?repo=BD-BOT-TEAM-444/MR-siyam" alt="Contributors"/>
   </a>
 </p>
 
@@ -348,7 +348,7 @@ npm install && npm start
 <h1 align="center">⚡ LIVE DEPLOY</h1>
 
 <p align="center">
-  <a href="https://heroku.com/deploy?template=https://github.com/BD-BOT-TEAM-444/MR-JUWEL"><img src="https://www.herokucdn.com/deploy/button.svg" alt="Deploy to Heroku"/></a>
+  <a href="https://heroku.com/deploy?template=https://github.com/BD-BOT-TEAM-444/MR-siyam"><img src="https://www.herokucdn.com/deploy/button.svg" alt="Deploy to Heroku"/></a>
   <a href="https://render.com"><img src="https://img.shields.io/badge/Deploy%20On-Render-4353ff?style=for-the-badge&logo=render&logoColor=white" alt="Render"/></a>
   <a href="https://railway.app"><img src="https://img.shields.io/badge/Deploy%20On-Railway-a855f7?style=for-the-badge&logo=railway&logoColor=white" alt="Railway"/></a>
 </p>
@@ -396,14 +396,14 @@ jobs:
 <h1 align="center">👤 ABOUT ADMIN</h1>
 
 <p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=700&size=22&duration=2500&pause=700&color=FF00CC&center=true&vCenter=true&width=640&lines=JUWEL;Sigma+Boy+%F0%9F%98%8E;Attitude+King+%F0%9F%91%91" alt="Admin"/>
+  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=700&size=22&duration=2500&pause=700&color=FF00CC&center=true&vCenter=true&width=640&lines=siyam;Sigma+Boy+%F0%9F%98%8E;Attitude+King+%F0%9F%91%91" alt="Admin"/>
 </p>
 
 ```text
 ╔════════════════════════════════════════════╗
 ║      ✦  A D M I N   P R O F I L E  ✦       ║
 ╠════════════════════════════════════════════╣
-║ ❖ NAME         ➤  Juwel                    ║
+║ ❖ NAME         ➤  siyam                    ║
 ║ ❖ BOT NAME     ➤  RIYA                     ║
 ║ ❖ BIRTHDAY     ➤  24 April                 ║
 ║ ❖ AGE          ➤  22 Years                 ║
@@ -434,7 +434,7 @@ jobs:
 </p>
 
 <p align="center">
-  <a href="https://github.com/BD-BOT-TEAM-444/MR-JUWEL"><img src="https://img.icons8.com/fluency/48/000000/github.png" alt="GitHub"></a>
+  <a href="https://github.com/BD-BOT-TEAM-444/MR-siyam"><img src="https://img.icons8.com/fluency/48/000000/github.png" alt="GitHub"></a>
 </p>
 
 <p align="center"><b>I hope you enjoy my fork! Thank you for supporting the cyber chat bot community! 🫶</b></p>
