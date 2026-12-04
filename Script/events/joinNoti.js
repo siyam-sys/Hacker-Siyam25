@@ -2,7 +2,7 @@ module.exports.config = {
   name: "joinnoti",
   eventType: ["log:subscribe"],
   version: "7.1.0",
-  credits: "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐",
+  credits: "𝗦𝗜𝗬𝗔𝗠",
   description: "Ultra Join System + VIP + Daily Report + 10 Frame Auto System",
   dependencies: {
     "axios": "",
@@ -111,7 +111,7 @@ module.exports.run = async function ({ api, event, Users }) {
 🎀 বিনোদন দিবো, কথা বলবো, মজা করবো
 
 💠 𝐏𝐫𝐞𝐟𝐢𝐱 : ${prefix}
-👑 𝐎𝐰𝐧𝐞𝐫 : 乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐
+👑 𝐎𝐰𝐧𝐞𝐫 : 𝗦𝗜𝗬𝗔𝗠
 
 ━━━━━━━━━━━━━━━━━━
 
