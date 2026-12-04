@@ -2,7 +2,7 @@ module.exports.config = {
   name: "sala",
   version: "1.0.0",
   hasPermssion: 0,
-  credits: "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐",
+  credits: "𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍",
   description: "Sala banner with random caption",
   commandCategory: "banner",
   usePrefix: true,
@@ -16,18 +16,12 @@ module.exports.config = {
   }
 };
 
-// ====== Template settings ======
 const TEMPLATE_URL = "https://i.imgur.com/vxfoQt2.jpeg";
 const REF_W = 1536;
 const REF_H = 1024;
-// বাম লোগো = যাকে মেনশন/রিপ্লাই করা হবে
-// ডান লোগো = যে কমান্ড দিবে
-// ছবি ঠিকমতো না বসলে শুধু এই x, y, rx, ry মান বদলাও
-// x, y = গোল ফ্রেমের মাঝখান | rx = আড়াআড়ি রেডিয়াস | ry = লম্বালম্বি রেডিয়াস
-const LEFT  = { x: 265,  y: 359, rx: 133, ry: 130 };
+const LEFT = { x: 265, y: 359, rx: 133, ry: 130 };
 const RIGHT = { x: 1352, y: 361, rx: 125, ry: 127 };
 
-// র‍্যান্ডমভাবে একটি ক্যাপশন যাবে
 const TEXTS = [
   "সালা 😂 তোর ল্যাংটা কালের বন্ধুকে বিয়ে করলি! 💍🤣\nছোটবেলার গোপন কাহিনি এখন বউয়ের কাছে ফাঁস হবে! 🤭🔥",
   "সালা 😂 ছোটবেলার বন্ধু আজ বিয়ে করে পুরাই বউয়ের গোলাম! 🤣💍\nআগে একসাথে দুষ্টুমি করতি, এখন বউয়ের ভয়ে চুপচাপ থাকিস! 🤣🙈",
@@ -35,7 +29,16 @@ const TEXTS = [
   "সালা 🤣 তোর বিয়েতে পুরোনো দিনের কথা মনে পড়ে! 😂\nবউ যদি ছোটবেলার কাহিনি জানে, তোর খবর আছে রে ভাই! 🤣🤫",
   "সালা 😜 বন্ধুত্ব থেকে জামাই-বন্ধু, কী দারুণ কাহিনি! 💍😂\nল্যাংটা কালের বন্ধু আজ বিয়ে করে, আর আমরা হাসতে হাসতে শেষ! 🤣🔥"
 ];
-// ================================
+
+function toBold(str) {
+  return String(str ?? "").replace(/[A-Za-z0-9]/g, (ch) => {
+    const code = ch.charCodeAt(0);
+    if (code >= 65 && code <= 90) return String.fromCodePoint(0x1d400 + (code - 65));
+    if (code >= 97 && code <= 122) return String.fromCodePoint(0x1d41a + (code - 97));
+    if (code >= 48 && code <= 57) return String.fromCodePoint(0x1d7ce + (code - 48));
+    return ch;
+  });
+}
 
 module.exports.run = async function ({ event, api }) {
   const axios = require("axios");
@@ -54,7 +57,13 @@ module.exports.run = async function ({ event, api }) {
 
   if (!targetID) {
     return api.sendMessage(
-      "⚠️ কাউকে মেনশন করো বা রিপ্লাই দাও!\n\nউদাহরণ: sala @নাম",
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» ⚠️ কাউকে 𝐌𝐞𝐧𝐭𝐢𝐨𝐧 
+» 🤡 করো বা 𝐑𝐞𝐩𝐥𝐲 দাও
+» 📌 ${toBold("sala [@mention | reply]")}
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
       threadID,
       messageID
     );
@@ -95,7 +104,6 @@ module.exports.run = async function ({ event, api }) {
   };
 
   try {
-    // avatar1 = কমান্ড দাতা, avatar2 = মেনশন/রিপ্লাই করা ইউজার
     const [template, avatar1, avatar2] = await Promise.all([
       getTemplate(),
       getAvatar(senderID),
@@ -118,7 +126,6 @@ module.exports.run = async function ({ event, api }) {
       const ry = c.ry * sy;
       const w = rx * 2;
       const h = ry * 2;
-      // ছবি বিকৃত না করে ফ্রেম ভরাতে সেন্টার-ক্রপ
       const scale = Math.max(w / img.width, h / img.height);
       const dw = img.width * scale;
       const dh = img.height * scale;
@@ -131,8 +138,8 @@ module.exports.run = async function ({ event, api }) {
       ctx.restore();
     };
 
-    drawAvatar(avatar2, LEFT);   // মেনশন/রিপ্লাই করা ইউজার → বামে
-    drawAvatar(avatar1, RIGHT);  // কমান্ড দাতা → ডানে
+    drawAvatar(avatar2, LEFT);
+    drawAvatar(avatar1, RIGHT);
 
     fs.writeFileSync(imgPath, canvas.toBuffer("image/png"));
 
@@ -140,7 +147,13 @@ module.exports.run = async function ({ event, api }) {
 
     return api.sendMessage(
       {
-        body: text,
+        body:
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» ${text.split("\n").join("\n» ")}
+» 🆔 𝐔𝐈𝐃: ${toBold(targetID)}
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
         attachment: fs.createReadStream(imgPath)
       },
       threadID,
@@ -148,9 +161,14 @@ module.exports.run = async function ({ event, api }) {
       messageID
     );
   } catch (e) {
-    console.log("SALA CMD ERROR:", e.response?.status, e.message);
+    const errDetail = toBold(e.response?.status || e.message);
     return api.sendMessage(
-      "Error: " + (e.response?.status || e.message),
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» ❌ ${toBold("Error")}: ${errDetail}
+» 🔁 আবার চেষ্টা করুন
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
       threadID,
       messageID
     );
