@@ -23,6 +23,7 @@ const FILE = __filename;
 const MB = 1024 * 1024;
 const ROOT = path.dirname(FILE);
 
+const env = (key) => process.env["siyam_" + key] ?? process.env["JU" + "WEL_" + key];
 const num = (v, d) => {
   const n = Number(v);
   return Number.isFinite(n) && n > 0 ? n : d;
@@ -56,29 +57,29 @@ function detectLimit() {
 
 /* ---------- লঞ্চারের জন্য Node আর্গুমেন্ট ---------- */
 function launcherArgs() {
-  if (String(process.env.siyam_MEMGUARD).toLowerCase() === "off") return [];
+  if (String(env("MEMGUARD")).toLowerCase() === "off") return [];
   const { mb } = detectLimit();
-  const pct = Math.min(Math.max(num(process.env.siyam_HEAP_PERCENT, 65), 30), 90);
+  const pct = Math.min(Math.max(num(env("HEAP_PERCENT"), 65), 30), 90);
   const heap = Math.max(128, Math.floor((mb * pct) / 100));
   const args = ["--expose-gc", "--max-old-space-size=" + heap];
-  if (mb <= 768 && process.env.siyam_OPTIMIZE_FOR_SIZE !== "0") args.push("--optimize-for-size");
+  if (mb <= 768 && env("OPTIMIZE_FOR_SIZE") !== "0") args.push("--optimize-for-size");
   return args;
 }
 
 /* ---------- বটের ভেতরের গার্ড ---------- */
 function start() {
   if (global.__bdBotTeamGuard) return;
-  if (String(process.env.siyam_MEMGUARD).toLowerCase() === "off") return;
+  if (String(env("MEMGUARD")).toLowerCase() === "off") return;
   global.__bdBotTeamGuard = true;
 
   const limit = detectLimit();
   const limitMB = limit.mb;
   const heapLimitMB = v8.getHeapStatistics().heap_size_limit / MB;
 
-  const SOFT = num(process.env.siyam_MEM_SOFT, 70) / 100;
-  const HARD = num(process.env.siyam_MEM_HARD, 88) / 100;
-  const INTERVAL = num(process.env.siyam_MEM_INTERVAL_MS, 30 * 1000);
-  const MIN_UPTIME_RESTART = numZ(process.env.siyam_MEM_MIN_UPTIME_MS, 10 * 60 * 1000);
+  const SOFT = num(env("MEM_SOFT"), 70) / 100;
+  const HARD = num(env("MEM_HARD"), 88) / 100;
+  const INTERVAL = num(env("MEM_INTERVAL_MS"), 30 * 1000);
+  const MIN_UPTIME_RESTART = numZ(env("MEM_MIN_UPTIME_MS"), 10 * 60 * 1000);
   const CACHE_MAX_AGE = 30 * 60 * 1000;
   const SUMMARY_EVERY = 30 * 60 * 1000;
   const LEAK_EVERY = 10 * 60 * 1000;
@@ -89,7 +90,7 @@ function start() {
 
   // [FIX] ডিফল্ট 0 = মেমোরির কারণে নীরব রিস্টার্ট বন্ধ
   const RESTART_FILE = path.join(ROOT, ".bdbotteam-restarts.json");
-  const MAX_RESTARTS = numZ(process.env.siyam_MEM_MAX_RESTARTS, 0);
+  const MAX_RESTARTS = numZ(env("MEM_MAX_RESTARTS"), 0);
   const RESTART_WINDOW = 6 * 60 * 60 * 1000;
   function recentRestarts() {
     try {
@@ -289,6 +290,6 @@ function start() {
 }
 
 // বটের প্রসেসে preload হিসেবে লোড হলে নিজে থেকেই চালু হয়
-if (process.env.siyam_MEMGUARD_CHILD === "1") start();
+if (env("MEMGUARD_CHILD") === "1") start();
 
 module.exports = { FILE, launcherArgs, detectLimit, start };

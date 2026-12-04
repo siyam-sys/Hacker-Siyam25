@@ -1,5 +1,5 @@
 // ★ AUTO COOKIE: Start Command যা-ই হোক (node siyam.js / npm start), গার্ডিয়ান নিজে চালু হয়ে বটকে চালাবে
-if (!process.env.siyam_GUARDED) {
+if (!(process.env.siyam_GUARDED || process.env["JU" + "WEL_GUARDED"])) {
   let _g = null;
   try { _g = require("./guardian/start.js"); } catch (e) { console.log("[guardian] চালু করা যায়নি, বট সরাসরি চালু হচ্ছে:", e && e.message); }
   if (_g && _g.started) return; // গার্ডিয়ান বট চালিয়ে দিয়েছে; এই প্রসেসে আর কিছু করার নেই
