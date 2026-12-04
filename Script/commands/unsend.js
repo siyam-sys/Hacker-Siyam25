@@ -1,27 +1,42 @@
-module.exports.config = {
-	name: "unsend",
-	version: "1.0.1",
-	hasPermssion: 0,
-	credits: "𝐂𝐘𝐁𝐄𝐑 ☢️_𖣘 -𝐁𝐎𝐓 ⚠️ 𝑻𝑬𝑨𝑴_ ☢️",
-	description: "Gỡ tin nhắn của bot",
-	commandCategory: "system",
-	usages: "unsend",
-	cooldowns: 0
-};
-
-module.exports.languages = {
-	"vi": {
-		"returnCant": "Không thể gỡ tin nhắn của người khác.",
-		"missingReply": "Hãy reply tin nhắn cần gỡ."
+module.exports = {
+	config: {
+		name: "unsend",
+		aliases: ["u", "uns", "r"],
+		version: "1.6",
+		author: "𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍", //𝐍𝐈𝐉𝐇𝐔𝐌-𝐂𝐇𝐀𝐓-𝐁𝐎𝐓
+		countDown: 5,
+		role: 0,
+		description: {
+			en: "Unsend bot message"
+		},
+		category: "box chat"
 	},
-	"en": {
-		"returnCant": "কি unsent করমু replig করে বলো সুনা🫰",
-		"missingReply": "Mere Jis Msg ko Unsend Karna Hai Usme Reply Karke Likkho."
-	}
-}
 
-module.exports.run = function({ api, event, getText }) {
-	if (event.messageReply.senderID != api.getCurrentUserID()) return api.sendMessage(getText("returnCant"), event.threadID, event.messageID);
-	if (event.type != "message_reply") return api.sendMessage(getText("missingReply"), event.threadID, event.messageID);
-	return api.unsendMessage(event.messageReply.messageID);
+	onStart: async function ({ message, event, api }) {
+		if (!event.messageReply || event.messageReply.senderID !== api.getCurrentUserID()) {
+			return message.reply(`⚠️ 𝗠𝗜𝗦𝗦𝗜𝗡𝗚 𝗥𝗘𝗣𝗟𝗬\n───────────────\n» ❌ 𝗣𝗹𝗲𝗮𝘀𝗲 𝗿𝗲𝗽𝗹𝘆 𝘁𝗼 𝗮 𝗯𝗼𝘁 𝗺𝗲𝘀𝘀𝗮𝗴𝗲.\n───────────────\n» 👑 𝗕𝗢𝗧 𝗢𝗪𝗡𝗘𝗥 : 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍`);
+		}
+
+		message.unsend(event.messageReply.messageID);
+	},
+
+	// NO-PREFIX HANDLER
+	onChat: async function ({ event, message, api }) {
+		if (!event.body || !event.messageReply) return;
+
+		const text = event.body.toLowerCase().trim();
+
+		// বাংলা ও ইংরেজি মিক্সড কি-ওয়ার্ডস লিস্ট
+		const silent = [
+			"u", "uns", "r", "unsend", "s", "siyam",
+			"ডিলিট করো", "আনসেন্ট", "ডিলিট কর বট"
+		];
+
+		if (
+			silent.includes(text) &&
+			event.messageReply.senderID === api.getCurrentUserID()
+		) {
+			message.unsend(event.messageReply.messageID);
+		}
 	}
+};
