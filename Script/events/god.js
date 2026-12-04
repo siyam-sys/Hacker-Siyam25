@@ -15,7 +15,7 @@ module.exports.config = {
         "log:message-edit"
     ],
     version: "5.0.0",
-    credits: "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐",
+    credits: "𝗦𝗜𝗬𝗔𝗠",
     description: "👑 GOD Event Logger — Premium UI",
     envConfig: {
         enable: true,
