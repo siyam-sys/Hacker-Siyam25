@@ -2,13 +2,11 @@ const fs = require("fs-extra");
 const path = require("path");
 const axios = require("axios");
 
-const CREDIT = "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐";
-
 module.exports.config = {
   name: "sigma",
   version: "1.3.0",
   hasPermssion: 0,
-  credits: CREDIT,
+  credits: "𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍",
   description: "Sigma Attitude Video",
   commandCategory: "Video",
   usages: "sigma",
@@ -53,15 +51,34 @@ const LINKS = [
 ];
 
 const MOODS = [
-  "Attitude Mode 😎",
-  "Savage Vibes 🔥",
-  "Silent Killer 🖤",
-  "Lone Wolf 🐺",
-  "King Mindset 👑"
+  "𝐀𝐭𝐭𝐢𝐭𝐮𝐝𝐞 𝐌𝐨𝐝𝐞 😎",
+  "𝐒𝐚𝐯𝐚𝐠𝐞 𝐕𝐢𝐛𝐞𝐬 🔥",
+  "𝐒𝐢𝐥𝐞𝐧𝐭 𝐊𝐢𝐥𝐥𝐞𝐫 🖤",
+  "𝐋𝐨𝐧𝐞 𝐖𝐨𝐥𝐟 🐺",
+  "𝐊𝐢𝐧𝐠 𝐌𝐢𝐧𝐝𝐬𝐞𝐭 👑"
 ];
 
-const MAX_SIZE = 25 * 1024 * 1024; // Messenger লিমিট ~25MB
+const MAX_SIZE = 25 * 1024 * 1024;
 const MAX_TRIES = 6;
+
+function toBoldFont(text) {
+  const normal = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+  const bold = Array.from("𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗");
+  return Array.from(String(text || "")).map(ch => {
+    const i = normal.indexOf(ch);
+    return i > -1 ? bold[i] : ch;
+  }).join("");
+}
+
+function buildFrame(lines) {
+  return (
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+${lines.map(l => `» ${l}`).join("\n")}
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`
+  );
+}
 
 function pick(arr) {
   return arr[Math.floor(Math.random() * arr.length)];
@@ -77,17 +94,11 @@ function shuffle(arr) {
 }
 
 function buildCaption(index, total) {
-  return [
-    "╭━━━━━━━━━━━━━━━━━━╮",
-    "   😈  𝐒𝐈𝐆𝐌𝐀  𝐕𝐈𝐃𝐄𝐎  😈",
-    "╰━━━━━━━━━━━━━━━━━━╯",
-    "",
-    `🎬 ভিডিও  : ${index}/${total}`,
-    `⚡ মুড       : ${pick(MOODS)}`,
-    "",
-    "┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈",
-    `👑 ${CREDIT}`
-  ].join("\n");
+  return buildFrame([
+    `😈 ${toBoldFont("SIGMA VIDEO")}`,
+    `🎬 ভিডিও: ${toBoldFont(`${index}/${total}`)}`,
+    `⚡ মুড: ${pick(MOODS)}`
+  ]);
 }
 
 function download(url, dest) {
@@ -147,24 +158,25 @@ module.exports.run = async ({ api, event }) => {
   const cacheDir = path.join(__dirname, "cache");
   fs.ensureDirSync(cacheDir);
 
-  // প্রতিবার আলাদা ফাইল নাম, যাতে একসাথে অনেকে ব্যবহার করলে ফাইল মিশে না যায়
   const videoPath = path.join(cacheDir, `sigma_${Date.now()}_${threadID}.mp4`);
 
   const cleanup = () => {
     try {
       if (fs.existsSync(videoPath)) fs.unlinkSync(videoPath);
-    } catch (e) {
-      console.error("[sigma] cleanup error:", e.message);
-    }
+    } catch (e) {}
   };
 
   const waitMsg = await new Promise((resolve) =>
-    api.sendMessage("⏳ Sigma ভিডিও লোড হচ্ছে, একটু অপেক্ষা করো...", threadID, (err, info) =>
-      resolve(err ? null : info)
+    api.sendMessage(
+      buildFrame([
+        `⏳ ${toBoldFont("Sigma")} ভিডিও লোড হচ্ছে`,
+        "⏱️ একটু অপেক্ষা করুন"
+      ]),
+      threadID,
+      (err, info) => resolve(err ? null : info)
     )
   );
 
-  // ডাউনলোড ফেল করলে অন্য লিংক দিয়ে আবার চেষ্টা করবে
   const pool = shuffle(LINKS).slice(0, MAX_TRIES);
   let usedUrl = null;
 
@@ -176,11 +188,8 @@ module.exports.run = async ({ api, event }) => {
         usedUrl = url;
         break;
       }
-      console.error(`[sigma] bad file size (${url}): ${size}`);
       cleanup();
     } catch (err) {
-      const status = err.response ? ` [HTTP ${err.response.status}]` : "";
-      console.error(`[sigma] download failed (${url})${status}:`, err.message);
       cleanup();
     }
   }
@@ -191,7 +200,10 @@ module.exports.run = async ({ api, event }) => {
 
   if (!usedUrl) {
     return api.sendMessage(
-      `❌ Sigma ভিডিও পাঠাতে সমস্যা হয়েছে!\nআবার চেষ্টা করো।\n\n👑 ${CREDIT}`,
+      buildFrame([
+        `❌ ${toBoldFont("Sigma")} ভিডিও পাঠানো যায়নি`,
+        "🔁 আবার চেষ্টা করুন"
+      ]),
       threadID,
       messageID
     );
@@ -205,8 +217,7 @@ module.exports.run = async ({ api, event }) => {
       attachment: fs.createReadStream(videoPath)
     },
     threadID,
-    (err) => {
-      if (err) console.error("[sigma] send error:", err);
+    () => {
       cleanup();
     },
     messageID
