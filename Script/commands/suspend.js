@@ -1,44 +1,19 @@
 const axios = require("axios");
 const fs = require("fs");
 const path = require("path");
-const crypto = require("crypto");
 const { createCanvas, loadImage } = require("canvas");
 
-const CREDIT = "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐";
-
-
-const CREDIT_HASH = "8f74924e81a157abaf089d90717e48a4949617a7379d20a2df567cb0ab0dad81";
-
-
 const TOKEN = process.env.FB_TOKEN || "6628568379%7Cc1e620fa708a1d5696fb991c1bde5662";
-
-const sha = s => crypto.createHash("sha256").update(String(s), "utf8").digest("hex");
-
-
-function creditOk() {
-  try {
-    return (
-      sha(CREDIT) === CREDIT_HASH &&
-      sha(module.exports.config && module.exports.config.credits) === CREDIT_HASH
-    );
-  } catch (e) {
-    return false;
-  }
-}
-
-const CREDIT_WARNING =
-  "⛔ নোটিশ: এই কোডের ক্রেডিট পরিবর্তন করা হয়েছে!\n" +
-  "ক্রেডিট বদলানোর কারণে কমান্ডটি বন্ধ করে দেওয়া হয়েছে।\n" +
-  "আবার চালু করতে আসল ক্রেডিট ফিরিয়ে দিন।";
 
 const cacheDir = path.join(__dirname, "cache");
 if (!fs.existsSync(cacheDir)) fs.mkdirSync(cacheDir, { recursive: true });
 
-// স্টার্টআপে পুরনো ক্যাশ ফাইল মুছে ফেলা
 try {
   for (const f of fs.readdirSync(cacheDir)) {
     if (f.startsWith("suspend_")) {
-      try { fs.unlinkSync(path.join(cacheDir, f)); } catch (e) {}
+      try {
+        fs.unlinkSync(path.join(cacheDir, f));
+      } catch (e) {}
     }
   }
 } catch (e) {}
@@ -47,7 +22,7 @@ module.exports.config = {
   name: "suspend",
   aliases: ["sus"],
   version: "1.1.0",
-  credits: CREDIT,
+  credits: "𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍",
   countDown: 5,
   hasPermssion: 0,
   description: "রিপ্লাই করা ইউজারের নামে সাসপেন্ড ছবি বানায়",
@@ -57,10 +32,6 @@ module.exports.config = {
   usages: "কারো মেসেজে রিপ্লাই করে: {pn}"
 };
 
-// লোডের সময়ই কনসোলে নোটিশ
-if (!creditOk()) console.error("[suspend] " + CREDIT_WARNING.replace(/\n/g, " "));
-
-/* ───────────── হেল্পার ───────────── */
 const cleanup = f =>
   setTimeout(() => {
     try {
@@ -68,7 +39,6 @@ const cleanup = f =>
     } catch (e) {}
   }, 15000);
 
-// sendMessage সব ফ্রেমওয়ার্কে প্রমিস/কলব্যাক দুইভাবেই নিরাপদে ব্যবহারের জন্য
 function send(api, msg, threadID, replyID) {
   return new Promise(resolve => {
     try {
@@ -126,7 +96,6 @@ function drawCover(ctx, img, x, y, w, h) {
   ctx.restore();
 }
 
-// নাম বড় হলে ফন্ট ছোট করে বসায়; খুব বড় হলে "…" দিয়ে কেটে দেয়
 function fitText(ctx, text, maxW, size, weight = "bold") {
   let s = size;
   ctx.font = `${weight} ${s}px sans-serif`;
@@ -142,7 +111,6 @@ function fitText(ctx, text, maxW, size, weight = "bold") {
   return t;
 }
 
-/* ───────────── ছবি বানানো ───────────── */
 async function makeImage({ name, avatar, cover }) {
   const W = 737;
   const H = 1690;
@@ -150,11 +118,9 @@ async function makeImage({ name, avatar, cover }) {
   const ctx = canvas.getContext("2d");
   ctx.textBaseline = "alphabetic";
 
-  // পেজ ব্যাকগ্রাউন্ড
   ctx.fillStyle = "#ffffff";
   ctx.fillRect(0, 0, W, H);
 
-  // স্ট্যাটাস বার
   const time = new Date().toLocaleTimeString("en-US", {
     hour: "numeric",
     minute: "2-digit",
@@ -172,7 +138,6 @@ async function makeImage({ name, avatar, cover }) {
   ctx.fillStyle = "#222";
   ctx.fillRect(648, 19, 14, 12);
 
-  // হেডার
   ctx.strokeStyle = "#111";
   ctx.lineWidth = 6;
   ctx.lineCap = "round";
@@ -197,7 +162,6 @@ async function makeImage({ name, avatar, cover }) {
   ctx.lineTo(706, 121);
   ctx.stroke();
 
-  // কভার ফটো
   const cy = 148;
   const ch = 267;
   if (cover) {
@@ -215,7 +179,6 @@ async function makeImage({ name, avatar, cover }) {
     }
   }
 
-  // প্রোফাইল ফটো
   const px = 152;
   const py = 372;
   const pr = 124;
@@ -235,14 +198,12 @@ async function makeImage({ name, avatar, cover }) {
   }
   ctx.restore();
 
-  // নাম
   ctx.fillStyle = "#111";
   ctx.textAlign = "left";
   ctx.textBaseline = "alphabetic";
   const bigName = fitText(ctx, name, 680, 42);
   ctx.fillText(bigName, 24, 548);
 
-  // বাটন
   ctx.fillStyle = "#0a5fd8";
   rr(ctx, 23, 611, 302, 67, 14);
   ctx.fill();
@@ -265,7 +226,6 @@ async function makeImage({ name, avatar, cover }) {
   ctx.font = "bold 40px sans-serif";
   ctx.fillText("···", 674, 652);
 
-  // ডিভাইডার ও ট্যাব
   ctx.fillStyle = "#cfd2d6";
   ctx.fillRect(0, 703, W, 6);
   ctx.fillStyle = "#0a5fd8";
@@ -283,7 +243,6 @@ async function makeImage({ name, avatar, cover }) {
   ctx.font = "bold 34px sans-serif";
   ctx.fillText("Posts", 24, 932);
 
-  // খালি পোস্ট আইকন
   ctx.fillStyle = "#3b78c4";
   rr(ctx, 292, 1043, 140, 105, 10);
   ctx.fill();
@@ -308,15 +267,12 @@ async function makeImage({ name, avatar, cover }) {
   ctx.font = "32px sans-serif";
   ctx.fillText("Be the first to write or share something.", W / 2, 1277);
 
-  // নিচের ধূসর অংশ
   ctx.fillStyle = "#d9dbde";
   ctx.fillRect(0, 1330, W, H - 1330);
 
-  // ডিম ওভারলে
   ctx.fillStyle = "rgba(0,0,0,0.5)";
   ctx.fillRect(0, 0, W, H);
 
-  // ডায়ালগ
   ctx.fillStyle = "#ffffff";
   rr(ctx, 91, 733, 555, 243, 26);
   ctx.fill();
@@ -336,28 +292,37 @@ async function makeImage({ name, avatar, cover }) {
   return canvas.toBuffer("image/jpeg", { quality: 0.92 });
 }
 
-/* ───────────── কমান্ড রান ───────────── */
 module.exports.run = async ({ api, event }) => {
   const { threadID, messageID } = event;
 
-  // ক্রেডিট যাচাই — বদলানো হলে কাজ করবে না
-  if (!creditOk()) {
-    return api.sendMessage(CREDIT_WARNING, threadID, messageID);
+  let uid = event.messageReply?.senderID;
+  if (!uid && event.mentions && Object.keys(event.mentions).length) {
+    uid = Object.keys(event.mentions)[0];
   }
 
-  // টার্গেট: রিপ্লাই করা মেসেজের সেন্ডার, না থাকলে মেনশন
-  let uid = event.messageReply?.senderID;
-  if (!uid && event.mentions && Object.keys(event.mentions).length)
-    uid = Object.keys(event.mentions)[0];
+  if (!uid) {
+    const guideMsg =
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» ⚠️ টার্গেট ইউজার 
+» 😣 পাওয়া যায়নি
+» 📌 কারো মেসেজে রিপ্লাই 
+» ❤️‍🔥 বা মেনশন করুন
+» 💬 ব্যবহার: suspend
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`;
+    return api.sendMessage(guideMsg, threadID, messageID);
+  }
 
-  if (!uid)
-    return api.sendMessage(
-      "⚠️ যাকে সাসপেন্ড করবেন তার মেসেজে রিপ্লাই করে লিখুন: suspend",
-      threadID,
-      messageID
-    );
+  const waitMsg =
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» ⚠️ 𝐒𝐮𝐬𝐩𝐞𝐧𝐝 প্রোফাইল তৈরি হচ্ছে
+» ⏳ অনুগ্রহ করে অপেক্ষা করুন
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`;
 
-  const wait = await send(api, "সাসপেন্ড⚠️করা হচ্ছে...", threadID);
+  const wait = await send(api, waitMsg, threadID);
   const removeWait = () => {
     try {
       if (wait?.messageID) api.unsendMessage(wait.messageID);
@@ -366,13 +331,11 @@ module.exports.run = async ({ api, event }) => {
   const file = path.join(cacheDir, `suspend_${Date.now()}_${uid}.jpg`);
 
   try {
-    // নাম
     const info = await new Promise((resolve, reject) =>
       api.getUserInfo(uid, (err, data) => (err ? reject(err) : resolve(data)))
     );
     const name = info?.[uid]?.name || "Facebook User";
 
-    // প্রোফাইল ও কভার ফটো
     const avatarUrl = `https://graph.facebook.com/${uid}/picture?width=720&height=720&access_token=${TOKEN}`;
     const coverUrl = await getCoverUrl(uid);
     const [avatar, cover] = await Promise.all([
@@ -383,7 +346,6 @@ module.exports.run = async ({ api, event }) => {
     const buf = await makeImage({ name, avatar, cover });
     fs.writeFileSync(file, buf);
 
-    // শুধু ছবি পাঠানো হচ্ছে
     api.sendMessage(
       { attachment: fs.createReadStream(file) },
       threadID,
@@ -396,10 +358,13 @@ module.exports.run = async ({ api, event }) => {
   } catch (error) {
     removeWait();
     cleanup(file);
-    return api.sendMessage(
-      `❌ ছবি বানানো যায়নি\n${error.message}`,
-      threadID,
-      messageID
-    );
+    const errMsg =
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» ❌ ছবি বানানো যায়নি
+» ⚠️ ${error.message}
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`;
+    return api.sendMessage(errMsg, threadID, messageID);
   }
 };
