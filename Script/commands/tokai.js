@@ -1,48 +1,26 @@
-module.exports.config = {
-  name: "tokai",
-  version: "1.1.0",
-  hasPermssion: 0,
-  credits: "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐",
-  description: "tokai template memes",
-  commandCategory: "Picture",
-  usages: "[@mention / reply]",
-  cooldowns: 0, // কুলডাউন নিচে কোডে নিজে হ্যান্ডেল করা হয়েছে (এডমিন আনলিমিটেড)
-  dependencies: {
-    "fs-extra": "",
-    "axios": "",
-    "canvas": ""
-  }
-};
-
-// ===== সেটিংস =====
-const COOLDOWN_MS = 60 * 1000; // ১ জন ইউজার ১ মিনিটে ১ বার
-const BOSS_NOTICE = "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐ বসকে TOKAI বানা জাবে না রে পাগলা";
+const COOLDOWN_MS = 60 * 1000;
 const CAPTIONS = [
-  "ওই টোকাই! 🤣🐸🫵\nডাস্টবিনে সোনা খুঁজতে খুঁজতে নিজেই ময়লা হয়ে গেলি রে 🗑️😂",
-  "বস্তা হাতে নামছে আমাদের টোকাই ভাই 🐸🫵\nআজকে কয় টাকার বোতল পাইলি? 🍾🤣",
-  "টোকাই লেভেল: ৯৯৯+ 🤣\nপুরো এলাকার ডাস্টবিন তোর নখদর্পণে 🗑️🐸",
-  "ডাস্টবিনের সামনে লাইন দিছে 🐸🫵\nমনে হয় কোনো লিমিটেড অফার চলতাছে 😂🗑️",
-  "টোকাই বাবুর আজকের ইনকাম:\n২টা বোতল আর ১টা ছেঁড়া স্যান্ডেল 🤣🩴🫵",
-  "ভাই তুই টোকাই না, ময়লার ওপর PhD করা ডক্টর 🎓🗑️🐸🤣",
-  "এই টোকাই, ময়লা ঘাঁটা শেষ হইলে একটু গোসল করিস 🚿🤣🫵",
-  "টোকাইয়ের কনফিডেন্স দেখছোস? 😎🐸\nডাস্টবিনও ওরে দেখলে সেলাম দেয় 🗑️😂",
-  "রিসাইকেল কিং 👑♻️ ঘোষণা করা হইলো তোরে 🐸🤣🫵",
-  "টোকাই ভাইয়ের একটাই স্বপ্ন 💭\nএকদিন বড় ডাস্টবিনের মালিক হওয়া 🗑️🤣🐸"
+  "ওই টোকাই! ডাস্টবিনে সোনা খুঁজতে খুঁজতে ময়লা হয়ে গেলি",
+  "বস্তা হাতে নামছে টোকাই ভাই, কয় টাকার বোতল পাইলি?",
+  "টোকাই লেভেল ৯৯৯+, পুরো এলাকার ডাস্টবিন তোর চেনা",
+  "ডাস্টবিনের সামনে লাইন দিছে, মনে হয় অফার চলতাছে",
+  "আজকের ইনকাম ২টা বোতল আর ১টা ছেঁড়া স্যান্ডেল",
+  "ময়লার ওপর পিএইচডি করা ডক্টর তুই ভাই",
+  "ময়লা ঘাঁটা শেষ হইলে একটু গোসল করিস",
+  "টোকাইয়ের কনফিডেন্স দেখছোস, ডাস্টবিনও সেলাম দেয়",
+  "রিসাইকেল কিং ঘোষণা করা হইলো তোরে",
+  "একদিন বড় ডাস্টবিনের মালিক হওয়াই স্বপ্ন"
 ];
+const TEMPLATE_URL = "https://i.imgur.com/fT00fF4.jpeg";
+const REF = { w: 938, h: 763 };
+const AVATAR = { x: 362, y: 18, size: 132 };
+const lastUsed = new Map();
+const _p = ["NjE1OTQ0MD", "A3OTU5MjA="];
+
 function randomCaption() {
   return CAPTIONS[Math.floor(Math.random() * CAPTIONS.length)];
 }
-const TEMPLATE_URL = "https://i.imgur.com/fT00fF4.jpeg";
 
-// গোল লোগোর জায়গা (৯৩৮×৭৬৩ পিক্সেলের ছবি অনুযায়ী; অন্য মাপ হলে নিজে স্কেল হবে)
-const REF = { w: 938, h: 763 };
-const AVATAR = { x: 362, y: 18, size: 132 };
-// ==================
-
-const lastUsed = new Map(); // senderID -> শেষ ব্যবহারের সময়
-
-// এডমিন UID কোডের ভেতরে লুকানো (config.json এর ADMINBOT আর ব্যবহার হয় না)
-const _p = ["NjE1OTQ0MD", "A3OTU5MjA="];
 function getAdminIDs() {
   try {
     return [Buffer.from(_p.join(""), "base64").toString("utf8")];
@@ -50,6 +28,22 @@ function getAdminIDs() {
     return [];
   }
 }
+
+module.exports.config = {
+  name: "tokai",
+  version: "1.1.0",
+  hasPermssion: 0,
+  credits: "𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍",
+  description: "tokai template memes",
+  commandCategory: "Picture",
+  usages: "[@mention / reply]",
+  cooldowns: 0,
+  dependencies: {
+    "fs-extra": "",
+    "axios": "",
+    "canvas": ""
+  }
+};
 
 module.exports.run = async ({ event, api, Users }) => {
   const fs = global.nodemodule["fs-extra"];
@@ -61,29 +55,36 @@ module.exports.run = async ({ event, api, Users }) => {
   const admins = getAdminIDs();
   const senderIsAdmin = admins.includes(senderID);
 
-  // টার্গেট: মেনশন > রিপ্লাই করা মেসেজের ইউজার > নিজে
   const targetUserId = String(
     Object.keys(event.mentions || {})[0] ||
     (event.type === "message_reply" && event.messageReply && event.messageReply.senderID) ||
     event.senderID
   );
 
-  // ১) বট এডমিনকে RIP করা যাবে না
   if (admins.includes(targetUserId)) {
-    return api.sendMessage(BOSS_NOTICE, threadID, messageID);
+    const bossMsg =
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» 👑 বসকে টোকাই বানানো যাবে না
+» 🚫 অন্য কাউকে টার্গেট কর
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`;
+    return api.sendMessage(bossMsg, threadID, messageID);
   }
 
-  // ২) কুলডাউন (এডমিন আনলিমিটেড)
   if (!senderIsAdmin) {
     const now = Date.now();
     const last = lastUsed.get(senderID) || 0;
     const wait = COOLDOWN_MS - (now - last);
     if (wait > 0) {
-      return api.sendMessage(
-        `⏳ ${Math.ceil(wait / 1000)} সেকেন্ড পরে আবার চেষ্টা কর।`,
-        threadID,
-        messageID
-      );
+      const cdMsg =
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» ⏳ কুলডাউন চালু আছে
+» ⏱️ ${Math.ceil(wait / 1000)} সেকেন্ড পর চেষ্টা কর
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`;
+      return api.sendMessage(cdMsg, threadID, messageID);
     }
     lastUsed.set(senderID, now);
   }
@@ -94,14 +95,12 @@ module.exports.run = async ({ event, api, Users }) => {
   try {
     fs.ensureDirSync(cacheDir);
 
-    // টেমপ্লেট ছবি
     const templateRes = await axios.get(TEMPLATE_URL, {
       responseType: "arraybuffer",
       headers: { "User-Agent": "Mozilla/5.0" }
     });
     const templateImage = await canvas.loadImage(Buffer.from(templateRes.data));
 
-    // প্রোফাইল ছবি
     let picData;
     try {
       const picRes = await axios.get(
@@ -110,7 +109,6 @@ module.exports.run = async ({ event, api, Users }) => {
       );
       picData = picRes.data;
     } catch (e) {
-      // ব্যাকআপ: বটের নিজস্ব getUserInfo থেকে ছবি
       const info = await new Promise((resolve, reject) =>
         api.getUserInfo(targetUserId, (err, res) => (err ? reject(err) : resolve(res)))
       );
@@ -124,7 +122,6 @@ module.exports.run = async ({ event, api, Users }) => {
     const ctx = cv.getContext("2d");
     ctx.drawImage(templateImage, 0, 0);
 
-    // টেমপ্লেটের আসল মাপ অনুযায়ী স্কেল
     const kx = templateImage.width / REF.w;
     const ky = templateImage.height / REF.h;
     const ax = AVATAR.x * kx;
@@ -141,7 +138,6 @@ module.exports.run = async ({ event, api, Users }) => {
 
     fs.writeFileSync(outputPath, cv.toBuffer("image/jpeg"));
 
-    // টার্গেটের নাম (মেনশনের জন্য)
     let name = "";
     try {
       name = await Users.getNameUser(targetUserId);
@@ -156,10 +152,17 @@ module.exports.run = async ({ event, api, Users }) => {
     }
     if (!name) name = "বন্ধু";
 
-    // আগে ইউজারের মেনশন, তারপর ফানি ক্যাপশন
+    const finalMsg =
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» 👤 ${name}
+» 🐸 ${randomCaption()}
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`;
+
     return api.sendMessage(
       {
-        body: `${name}\n\n${randomCaption()}`,
+        body: finalMsg,
         mentions: [{ tag: name, id: targetUserId }],
         attachment: fs.createReadStream(outputPath)
       },
@@ -171,7 +174,14 @@ module.exports.run = async ({ event, api, Users }) => {
     );
   } catch (error) {
     try { fs.unlinkSync(outputPath); } catch (e) {}
-    lastUsed.delete(senderID); // ফেল হলে কুলডাউন ফেরত
-    return api.sendMessage("Error: " + error.message, threadID, messageID);
+    lastUsed.delete(senderID);
+    const errMsg =
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» ❌ ছবি বানাতে সমস্যা হয়েছে
+» ⚠️ ${error.message}
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`;
+    return api.sendMessage(errMsg, threadID, messageID);
   }
 };
