@@ -1,6 +1,6 @@
 /**
  * ╔══════════════════════════════════════════════════════════╗
- * ║  JUWEL GUARD  —  Group Name / Photo / Theme / Emoji Lock ║
+ * ║  SIYAM GUARD  —  Group Name / Photo / Theme / Emoji Lock ║
  * ╚══════════════════════════════════════════════════════════╝
  *
  *  কী করে:
@@ -29,13 +29,13 @@ const SETTINGS = {
   RESTORE_RETRIES: 3          // নাম/ফটো ফেরানো ব্যর্থ হলে মোট কতবার চেষ্টা করবে
 };
 
-const CREDIT = "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐";
+const CREDIT = "𝗦𝗜𝗬𝗔𝗠";
 // ──────────────────────────────────────────────────────────────────────────────────
 
 module.exports.config = {
   name: "juwelGuard",
   version: "1.0.0",
-  credits: "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐",
+  credits: "𝗦𝗜𝗬𝗔𝗠",
   description: "Auto backup & restore of group name, photo, theme and emoji",
   eventType: [
     "log:thread-name",
@@ -220,8 +220,8 @@ module.exports.onLoad = async function ({ api }) {
           n++;
         });
       }
-      if (n) console.log(`[juwelGuard] Name backup ready for ${n} group(s).`);
-    } catch (e) { console.log("[juwelGuard] name backup skipped:", e && e.message); }
+      if (n) console.log(`[siyamGuard] Name backup ready for ${n} group(s).`);
+    } catch (e) { console.log("[siyamGuard] name backup skipped:", e && e.message); }
   }, 5000);
 
   // ধাপ ২ (ধীরে ধীরে): ছবি/থিম/ইমোজিসহ পূর্ণ ব্যাকআপ — এক গ্রুপ করে, মাঝে বিরতি দিয়ে
@@ -245,9 +245,9 @@ module.exports.onLoad = async function ({ api }) {
         } catch (_) {}
         await sleepMs(SETTINGS.SNAPSHOT_DELAY_MS);
       }
-      console.log(`[juwelGuard] Full backup ready for ${done} group(s).`);
+      console.log(`[siyamGuard] Full backup ready for ${done} group(s).`);
     } catch (e) {
-      console.log("[juwelGuard] onLoad snapshot skipped:", e && e.message);
+      console.log("[siyamGuard] onLoad snapshot skipped:", e && e.message);
     }
   }, SETTINGS.FULL_SNAPSHOT_START_MS);
 };
@@ -375,6 +375,6 @@ module.exports.run = async function ({ api, event }) {
       return api.sendMessage(noticeKicked(kind, who, kicked, botIsAdmin), threadID);
     }
   } catch (e) {
-    console.log("[juwelGuard] Error:", e && e.message ? e.message : e);
+    console.log("[siyamGuard] Error:", e && e.message ? e.message : e);
   }
 };
