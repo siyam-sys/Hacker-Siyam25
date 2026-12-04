@@ -3,18 +3,16 @@ const path = require("path");
 const request = require("request");
 
 module.exports.config = {
-  name: "sigmaboy",
+  name: "ffvideo",
   version: "13.0.0",
   hasPermssion: 0,
-  credits: "M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐",
-  description: "random sigmaboy video",
+  credits: "𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍",
+  description: "random ffvideo",
   commandCategory: "sigma",
-  usages: "sigmaboy | sigmaboy <number> | sigmaboy unban <id>",
-  cooldowns: 0, // কুলডাউন নিচের কোডে নিজে হ্যান্ডেল করা হয় (অ্যাডমিন বাদে ১৫ সেকেন্ড)
+  usages: "ffvideo | ffvideo <number> | ffvideo unban <id>",
+  cooldowns: 0
 };
 
-// ===== Video List =====
-// এখানে ভিডিও লিংক বসান (প্রতিটি লিংক কমা দিয়ে আলাদা করুন)
 const videoList = [
   "https://i.imgur.com/gX1UC6Z.mp4",
   "https://i.imgur.com/XOZHscf.mp4",
@@ -48,12 +46,12 @@ const videoList = [
   "https://i.imgur.com/WqnDkow.mp4"
 ];
 
-// ===== Paths =====
 const CACHE_DIR = path.join(__dirname, "cache", "sigmaboy_cache");
 const DATA_FILE = path.join(__dirname, "cache", "sigmaboy_data.json");
-try { fs.mkdirSync(CACHE_DIR, { recursive: true }); } catch (e) {}
+try {
+  fs.mkdirSync(CACHE_DIR, { recursive: true });
+} catch (e) {}
 
-// ===== 💾 Persistent Ban Storage =====
 function loadBanned() {
   try {
     const data = JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
@@ -69,36 +67,39 @@ function saveBanned() {
       DATA_FILE,
       JSON.stringify({ banned: global.client.sigmaboyBanned }, null, 2)
     );
-  } catch (e) {
-    console.log("Ban save error:", e);
-  }
+  } catch (e) {}
 }
 
-// ===== Trackers =====
 if (!global.client.sigmaboySpamTracker) global.client.sigmaboySpamTracker = {};
 if (!global.client.sigmaboyBanned) global.client.sigmaboyBanned = loadBanned();
 if (!global.client.sigmaboyCooldown) global.client.sigmaboyCooldown = {};
 if (!global.client.sigmaboyLast) global.client.sigmaboyLast = {};
 
-// ===== Font Converter → 𝐀𝐁𝐂𝐃 =====
-// bold অক্ষরগুলো surrogate pair, তাই Array.from দিয়ে ভাঙতে হয়
 function toBoldFont(text) {
   const normal = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
   const bold = Array.from("𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗");
-  return Array.from(text).map(ch => {
+  return Array.from(String(text || "")).map(ch => {
     const i = normal.indexOf(ch);
     return i > -1 ? bold[i] : ch;
   }).join("");
 }
 
-// ===== Admin Check =====
+function buildFrame(lines) {
+  return (
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+${lines.map(l => `» ${l}`).join("\n")}
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`
+  );
+}
+
 function isAdmin(id) {
   const cfg = global.config || {};
   const list = [].concat(cfg.ADMINBOT || [], cfg.OPERATOR || []).map(String);
   return list.includes(String(id));
 }
 
-// ===== 🔁 No-Repeat Random Picker =====
 function pickIndex(threadID) {
   if (videoList.length <= 1) return 0;
   const last = global.client.sigmaboyLast[threadID];
@@ -110,7 +111,6 @@ function pickIndex(threadID) {
   return idx;
 }
 
-// ===== ⬇️ Download (temp file → rename) =====
 function downloadVideo(url, dest) {
   return new Promise((resolve, reject) => {
     const tmp = `${dest}.${Date.now()}.tmp`;
@@ -145,7 +145,6 @@ function downloadVideo(url, dest) {
   });
 }
 
-// ===== 📦 Video Cache =====
 async function getVideoFile(index) {
   const url = videoList[index];
   const file = path.join(CACHE_DIR, path.basename(url));
@@ -154,24 +153,24 @@ async function getVideoFile(index) {
   return file;
 }
 
-// ===== 🛡️ Ban / Spam / Cooldown Check =====
 function checkUser(api, threadID, replyID, senderID) {
-  // 👑 অ্যাডমিনের জন্য কুলডাউন, স্প্যাম ও ব্যান কিছুই নেই
   if (isAdmin(senderID)) return true;
 
   const now = Date.now();
 
-  // 🚫 Ban Check
   if (global.client.sigmaboyBanned[senderID]) {
     api.sendMessage(
-      toBoldFont("🚫 You are BANNED! You cannot use this command."),
+      buildFrame([
+        `🚫 আপনি ${toBoldFont("BANNED")} আছেন`,
+        `⚠️ এই কমান্ড ব্যবহার করতে পারবেন না`,
+        `🆔 𝐈𝐃: ${toBoldFont(senderID)}`
+      ]),
       threadID,
       replyID
     );
     return false;
   }
 
-  // 📊 Spam Check (5 times / 60s) — কুলডাউনের আগে চেক হয়
   if (!global.client.sigmaboySpamTracker[senderID]) {
     global.client.sigmaboySpamTracker[senderID] = [];
   }
@@ -183,20 +182,26 @@ function checkUser(api, threadID, replyID, senderID) {
     global.client.sigmaboyBanned[senderID] = true;
     saveBanned();
     api.sendMessage(
-      toBoldFont("🚫 SPAM DETECTED! You sent 5+ commands in 1 minute.\nYou have been BANNED."),
+      buildFrame([
+        `🚫 ${toBoldFont("SPAM DETECTED")}`,
+        `⚠️ ১ মিনিটে ${toBoldFont("5")}-এর বেশি কমান্ড দিয়েছেন`,
+        `🔨 আপনাকে ${toBoldFont("BANNED")} করা হয়েছে`
+      ]),
       threadID,
       replyID
     );
     return false;
   }
 
-  // ⏱️ Cooldown Check (15s)
   const lastUsed = global.client.sigmaboyCooldown[senderID] || 0;
   const remaining = 15 - Math.floor((now - lastUsed) / 1000);
 
   if (remaining > 0) {
     api.sendMessage(
-      toBoldFont(`⏳ Please wait ${remaining}s before using this command again!`),
+      buildFrame([
+        "⏳ কুলডাউন চালু আছে",
+        `⏱️ ${toBoldFont(`${remaining}s`)} পর আবার চেষ্টা করুন`
+      ]),
       threadID,
       replyID
     );
@@ -206,39 +211,44 @@ function checkUser(api, threadID, replyID, senderID) {
   return true;
 }
 
-// ===== 🎬 Send Video =====
 async function sendVideo(api, threadID, replyID, senderID, index) {
   try {
     const file = await getVideoFile(index);
-    const bodyText = toBoldFont("Sigma Boy Video");
+    const bodyText = buildFrame([
+      `🎬 ${toBoldFont("Sigma Boy Video")}`,
+      `🔢 নম্বর: ${toBoldFont(`${index + 1}/${videoList.length}`)}`
+    ]);
 
     api.sendMessage(
       { body: bodyText, attachment: fs.createReadStream(file) },
       threadID,
       (err) => {
-        if (err) return console.log("Send error:", err);
+        if (err) return;
       },
       replyID
     );
   } catch (e) {
-    console.log("Video error:", e);
     api.sendMessage(
-      toBoldFont("❌ Failed to download video. Try again!"),
+      buildFrame([
+        "❌ ভিডিও ডাউনলোড ব্যর্থ হয়েছে",
+        `🔁 ${toBoldFont("Try again")}`
+      ]),
       threadID,
       replyID
     );
   }
 }
 
-// ===== ▶️ Command =====
 module.exports.run = async function ({ api, event, args }) {
   const { threadID, messageID, senderID } = event;
 
-  // ===== 🔓 Unban (Admin only): sigmaboy unban <id> =====
   if (args && args[0] && args[0].toLowerCase() === "unban") {
     if (!isAdmin(senderID)) {
       return api.sendMessage(
-        toBoldFont("❌ Only admin can use unban."),
+        buildFrame([
+          `❌ শুধু ${toBoldFont("Admin")} আনব্যান করতে পারবে`,
+          "🔒 অনুমতি নেই"
+        ]),
         threadID,
         messageID
       );
@@ -246,14 +256,20 @@ module.exports.run = async function ({ api, event, args }) {
     const target = args[1];
     if (!target) {
       return api.sendMessage(
-        toBoldFont("⚠️ Usage: sigmaboy unban <user id>"),
+        buildFrame([
+          "⚠️ সঠিক নিয়ম ব্যবহার করুন",
+          `📌 ${toBoldFont("sigmaboy unban <user id>")}`
+        ]),
         threadID,
         messageID
       );
     }
     if (!global.client.sigmaboyBanned[target]) {
       return api.sendMessage(
-        toBoldFont("ℹ️ This user is not banned."),
+        buildFrame([
+          "ℹ️ এই ইউজার ব্যান করা নেই",
+          `🆔 𝐈𝐃: ${toBoldFont(target)}`
+        ]),
         threadID,
         messageID
       );
@@ -263,28 +279,35 @@ module.exports.run = async function ({ api, event, args }) {
     delete global.client.sigmaboyCooldown[target];
     saveBanned();
     return api.sendMessage(
-      toBoldFont(`✅ Unbanned ${target}`),
+      buildFrame([
+        `✅ ${toBoldFont("Unbanned")}`,
+        `🆔 𝐈𝐃: ${toBoldFont(target)}`
+      ]),
       threadID,
       messageID
     );
   }
 
-  // ===== 📭 Empty list guard =====
   if (videoList.length === 0) {
     return api.sendMessage(
-      toBoldFont("⚠️ No videos added yet!"),
+      buildFrame([
+        "⚠️ কোনো ভিডিও যুক্ত করা হয়নি",
+        `📂 ${toBoldFont("Video list")} খালি`
+      ]),
       threadID,
       messageID
     );
   }
 
-  // ===== 🔢 Video by number: sigmaboy <number> =====
   let index = null;
   if (args && args[0]) {
     const n = parseInt(args[0], 10);
     if (isNaN(n) || n < 1 || n > videoList.length) {
       return api.sendMessage(
-        toBoldFont(`❌ Invalid number! Choose between 1 and ${videoList.length}`),
+        buildFrame([
+          "❌ ভুল নম্বর দিয়েছেন",
+          `🔢 ${toBoldFont(`1`)} থেকে ${toBoldFont(`${videoList.length}`)} এর মধ্যে লিখুন`
+        ]),
         threadID,
         messageID
       );
