@@ -1,264 +1,532 @@
 module.exports.config = {
- 'name': "setbot",
- 'version': "1.0.3",
- 'hasPermssion': 0x2,
- 'credits': "𝐂𝐘𝐁𝐄𝐑 ☢️_𖣘 -𝐁𝐎𝐓 ⚠️ 𝑻𝑬𝑨𝑴_ ☢️",
- 'description': "Command Prompt",
- 'commandCategory': "utilities",
- 'cooldowns': 0x5,
- 'dependencies': {
- 'axios': ''
- }
+  name: "setbot",
+  version: "1.0.3",
+  hasPermssion: 2,
+  credits: "𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍",
+  description: "Command Prompt",
+  commandCategory: "utilities",
+  cooldowns: 5,
+  dependencies: {
+    "axios": ""
+  }
 };
+
 module.exports.languages = {
- 'vi': {
- 'returnResult': "Đây là kết quả phù hợp: \n",
- 'returnNull': "Không tìm thấy kết quả dựa vào tìm kiếm của bạn!"
- },
- 'en': {
- 'returnResult': "This is your result: \n",
- 'returnNull': "There is no result with your input!"
- }
+  vi: {
+    returnResult: "Đây là kết quả phù hợp: \n",
+    returnNull: "Không tìm thấy kết quả dựa vào tìm kiếm của bạn!"
+  },
+  en: {
+    returnResult: "This is your result: \n",
+    returnNull: "There is no result with your input!"
+  }
 };
-module.exports.handleEvent = async function ({
- api: _0x13c802,
- event: _0x31f269,
- args: _0x52146d,
- Users: _0x33564d,
- Threads: _0x5cd50f
-}) {
- const _0x5753a7 = require("moment-timezone");
- var _0x560be2 = _0x5753a7.tz("Asia/Dhaka").format("hh:mm:ss");
- var _0xa1aae5 = global.config.ADMINBOT;
- var _0x2868ee = _0x5753a7.tz("Asia/Dhaka").format('ss');
- if (_0x560be2 == "12:00:" + _0x2868ee && _0x2868ee < 6) {
- for (let _0x124d24 of _0xa1aae5) setTimeout(() => _0x13c802.sendMessage("〉Now: " + _0x560be2 + "\n[❗] Bot will proceed to restart !", _0x124d24, () => process.exit(1)), 1000);
- }
+
+function toBold(str) {
+  return String(str ?? "").replace(/[A-Za-z0-9]/g, (ch) => {
+    const code = ch.charCodeAt(0);
+    if (code >= 65 && code <= 90) return String.fromCodePoint(0x1d400 + (code - 65));
+    if (code >= 97 && code <= 122) return String.fromCodePoint(0x1d41a + (code - 97));
+    if (code >= 48 && code <= 57) return String.fromCodePoint(0x1d7ce + (code - 48));
+    return ch;
+  });
+}
+
+module.exports.handleEvent = async function ({ api, event }) {
+  const moment = require("moment-timezone");
+  const nowTime = moment.tz("Asia/Dhaka").format("hh:mm:ss");
+  const sec = moment.tz("Asia/Dhaka").format("ss");
+  const admins = global.config.ADMINBOT || [];
+
+  if (nowTime == "12:00:" + sec && Number(sec) < 6) {
+    for (const adminID of admins) {
+      setTimeout(() => {
+        api.sendMessage(
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» 🕒 𝐍𝐨𝐰: ${toBold(nowTime)}
+» ❗ বট অটো-রিস্টার্ট হচ্ছে...
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
+          adminID,
+          () => process.exit(1)
+        );
+      }, 1000);
+    }
+  }
 };
-module.exports.run = async function ({
- api: _0x2e168c,
- event: _0xd967bd,
- getText: _0x48c22f,
- args: _0x1d5764
-}) {
- if (!_0x1d5764[0]) {
- return _0x2e168c.sendMessage("🛠 | Here are the bot's full settings | 🛠\n=== Manage Settings ===\n[1] Prefix.\n[2] Bot name.\n[3] List of Admins.\n[4] Language.\n[5] Auto-restart.\n=== Operations Management ===\n[6] Check for updates.\n[7] Get the list of banned users.\n[8] Get the list of banned groups.\n[9] Send notifications to all groups.\n[10]. Search UID through username.\n[11]. Search box TID by box name\n[12]. Change emoji box\n[13]. Rename the box\n[14]. View info box\n-> To choose, reply to this message with <-", _0xd967bd.threadID, (_0x20de0d, _0x3abf68) => {
- global.client.handleReply.push({
- 'name': this.config.name,
- 'messageID': _0x3abf68.messageID,
- 'author': _0xd967bd.senderID,
- 'type': "choose"
- });
- }, _0xd967bd.messageID);
- }
+
+module.exports.run = async function ({ api, event, args }) {
+  const { threadID, messageID, senderID } = event;
+
+  if (!args[0]) {
+    return api.sendMessage(
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» 🛠️ ${toBold("BOT FULL SETTINGS")}
+» 🔹 ${toBold("Manage Settings")}
+» [1] ${toBold("Prefix")}
+» [2] ${toBold("Bot Name")}
+» [3] ${toBold("List of Admins")}
+» [4] ${toBold("Language")}
+» [5] ${toBold("Auto-restart")}
+» 🔹 ${toBold("Operations Management")}
+» [6] ${toBold("Check for Updates")}
+» [7] ${toBold("Banned Users List")}
+» [8] ${toBold("Banned Groups List")}
+» [9] ${toBold("Send Notification to All Groups")}
+» [10] ${toBold("Search UID by Username")}
+» [11] ${toBold("Search Box TID by Name")}
+» [12] ${toBold("Change Emoji Box")}
+» [13] ${toBold("Rename the Box")}
+» [14] ${toBold("View Info Box")}
+» 👉 নম্বর লিখে এই মেসেজে রিপ্লাই দিন
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
+      threadID,
+      (error, info) => {
+        if (error) return;
+        global.client.handleReply.push({
+          name: this.config.name,
+          messageID: info.messageID,
+          author: senderID,
+          type: "choose"
+        });
+      },
+      messageID
+    );
+  }
 };
-module.exports.handleReply = async function ({
- api: _0x1e262b,
- event: _0x4db658,
- client: _0x46f372,
- handleReply: _0x1f5e31,
- Currencies: _0x3db0be,
- Users: _0x581ec7,
- Threads: _0x592afa
-}) {
- const {
- userName: _0x59ca18
- } = global.data;
- const {
- writeFileSync: _0x2978be,
- readFileSync: _0x394b7f
- } = global.nodemodule["fs-extra"];
- const _0x1cc464 = [];
- l = 1;
- switch (_0x1f5e31.type) {
- case "choose":
- switch (_0x4db658.body) {
- case '1':
- return _0x1e262b.sendMessage("The bot's preset is : " + global.config.PREFIX, _0x4db658.threadID, _0x4db658.messageID);
- case '2':
- return _0x1e262b.sendMessage("The bot's name is : " + global.config.BOTNAME, _0x4db658.threadID, _0x4db658.messageID);
- case '3':
- {
- const _0x5d5540 = global.config.ADMINBOT || [];
- var _0x28f0df = [];
- for (const _0xbc8b38 of _0x5d5540) if (parseInt(_0xbc8b38)) {
- const _0x272279 = _0x59ca18.get(_0xbc8b38) || (await _0x581ec7.getNameUser(_0xbc8b38));
- _0x28f0df.push(_0x272279 + " - " + _0xbc8b38);
- }
- return _0x1e262b.sendMessage("[Admin] List of all bot operators: \n\n" + _0x28f0df.join("\n"), _0x4db658.threadID, _0x4db658.messageID);
- }
- case '4':
- if ('vi' == global.config.language) {
- return _0x1e262b.sendMessage("Language: Vietnamese", _0x4db658.threadID, _0x4db658.messageID);
- }
- if ('en' == global.config.language) {
- _0x1e262b.sendMessage("Language : English", _0x4db658.threadID, _0x4db658.messageID);
- }
- break;
- case '5':
- return _0x1e262b.sendMessage("Bot will restart at 12hours", _0x4db658.threadID, _0x4db658.messageID);
- case '6':
- return _0x1e262b.sendMessage("Currently bot is in version : " + global.config.version, _0x4db658.threadID, _0x4db658.messageID);
- case '7':
- {
- const _0xca1d38 = global.data.userBanned.keys();
- for (const _0x523076 of _0xca1d38) {
- const _0x3b677d = global.data.userName.get(_0x523076) || (await _0x581ec7.getNameUser(_0x523076));
- _0x1cc464.push(l++ + ". " + _0x3b677d + " \nUID: " + _0x523076);
- }
- return _0x1e262b.sendMessage("Currently available " + _0x1cc464.length + " users get banned\n\n" + _0x1cc464.join("\n") + "\n\n", _0x4db658.threadID);
- }
- case '8':
- {
- const _0x405660 = global.data.threadBanned.keys();
- for (const _0x1668e9 of _0x405660) {
- nameT = (await global.data.threadInfo.get(_0x1668e9).threadName) || "Name does not exist";
- _0x1cc464.push(l++ + ". " + nameT + "\nTID: " + _0x1668e9);
- return _0x1e262b.sendMessage("Currently available " + _0x1cc464.length + " banned group\n\n" + _0x1cc464.join("\n") + "\n\n", _0x4db658.threadID);
- }
- }
- break;
- case '9':
- return _0x1e262b.sendMessage("Reply to this message to enter the message you want to send to the groups", _0x4db658.threadID, (_0x4acbbe, _0x128f33) => {
- global.client.handleReply.push({
- 'name': this.config.name,
- 'messageID': _0x128f33.messageID,
- 'author': _0x4db658.senderID,
- 'type': "sendnoti"
- });
- }, _0x4db658.messageID);
- case '10':
- return _0x1e262b.sendMessage("Reply to this message to enter username", _0x4db658.threadID, (_0x12fb41, _0x405130) => {
- global.client.handleReply.push({
- 'name': this.config.name,
- 'messageID': _0x405130.messageID,
- 'author': _0x4db658.senderID,
- 'type': "getuid"
- });
- }, _0x4db658.messageID);
- case '11':
- return _0x1e262b.sendMessage("Reply to this message to enter the box name", _0x4db658.threadID, (_0x6c03a0, _0xeb5e3e) => {
- global.client.handleReply.push({
- 'name': this.config.name,
- 'messageID': _0xeb5e3e.messageID,
- 'author': _0x4db658.senderID,
- 'type': "gettidbox"
- });
- }, _0x4db658.messageID);
- case '12':
- return _0x1e262b.sendMessage("Reply to this message to enter the emoji you want to change", _0x4db658.threadID, (_0xfd507a, _0x2e63f7) => {
- global.client.handleReply.push({
- 'name': this.config.name,
- 'messageID': _0x2e63f7.messageID,
- 'author': _0x4db658.senderID,
- 'type': "emojibox"
- });
- }, _0x4db658.messageID);
- case '13':
- return _0x1e262b.sendMessage("Reply to this message to enter the box name to change", _0x4db658.threadID, (_0x18e4e9, _0x5b7f21) => {
- global.client.handleReply.push({
- 'name': this.config.name,
- 'messageID': _0x5b7f21.messageID,
- 'author': _0x4db658.senderID,
- 'type': "namebox"
- });
- }, _0x4db658.messageID);
- case '14':
- {
- require("request");
- let _0x9b710c = await _0x1e262b.getThreadInfo(_0x4db658.threadID);
- _0x9b710c.participantIDs.length;
- let _0x3ec76b = _0x9b710c.participantIDs.length;
- var _0x3bb6e1 = [];
- var _0x6bf41b = [];
- var _0x1e4eac = [];
- for (let _0x38c205 in _0x9b710c.userInfo) {
- var _0x13b727 = _0x9b710c.userInfo[_0x38c205].gender;
- var _0x43b6dc = _0x9b710c.userInfo[_0x38c205].name;
- if ("MALE" == _0x13b727) {
- _0x3bb6e1.push(_0x38c205 + _0x13b727);
- } else if ("FEMALE" == _0x13b727) {
- _0x6bf41b.push(_0x13b727);
- } else {
- _0x1e4eac.push(_0x43b6dc);
- }
- }
- var _0x565806 = _0x3bb6e1.length;
- var _0x217334 = _0x6bf41b.length;
- let _0xcd3022 = _0x9b710c.adminIDs.length;
- let _0x3cc478 = _0x9b710c.messageCount;
- _0x9b710c.nicknames;
- let _0x225cff = _0x9b710c.emoji;
- let _0x2796e5 = _0x9b710c.threadName;
- let _0x571a61 = _0x9b710c.threadID;
- let _0x33e26d = _0x9b710c.approvalMode;
- var _0x1a6cc7 = 0 == _0x33e26d ? "Turn off" : 1 == _0x33e26d ? "Turn on" : 'Kh';
- _0x1e262b.sendMessage("✨Name: " + _0x2796e5 + "\n🤖 ID Box: " + _0x571a61 + "\n👀 Approve: " + _0x1a6cc7 + "\n🧠 Emoji: " + _0x225cff + "\n👉 Information: including " + _0x3ec76b + " member\n👦Male : " + _0x565806 + " member\n👩‍🦰\nFemale: " + _0x217334 + " member\nWith " + _0xcd3022 + " administrators\n🕵️‍♀️ Total number of messages: " + _0x3cc478 + " tin.\n", _0x4db658.threadID);
- }
- }
- break;
- case "sendnoti":
- {
- var _0x3ad798 = global.data.allThreadID || [];
- let _0x4ca3b6 = await _0x581ec7.getNameUser(_0x4db658.senderID);
- var _0x65d4d4 = 1;
- var _0x49a57d = [];
- for (const _0x20f8ed of _0x3ad798) if (!(isNaN(parseInt(_0x20f8ed)) || _0x20f8ed == _0x4db658.threadID)) {
- _0x1e262b.sendMessage("Notice from admin " + _0x4ca3b6 + " \n\n" + _0x4db658.body, _0x20f8ed, (_0x110f83, _0xccdf13) => {
- if (_0x110f83) {
- _0x49a57d.push(_0x20f8ed);
- }
- });
- _0x65d4d4++;
- await new Promise(_0x3005fc => setTimeout(_0x3005fc, 500));
- }
- return _0x1e262b.sendMessage("Successfully sent to : " + _0x65d4d4 + " the group\n\nFailure " + _0x49a57d.length + " the group", _0x4db658.threadID, _0x4db658.messageID);
- }
- case "getuid":
- _0x1e262b.getUserID('' + _0x4db658.body, (_0x4f3f00, _0x417060) => {
- var _0xf6b0fe = [];
- for (var _0x5bd901 in _0x417060) _0xf6b0fe += "Name : " + _0x417060[_0x5bd901].name + "\nUID : " + _0x417060[_0x5bd901].userID + "\n\n";
- return _0x1e262b.sendMessage(_0xf6b0fe, _0x4db658.threadID);
- });
- break;
- case "gettidbox":
- try {
- const _0x3e6a59 = _0x4db658.body || '';
- const _0x4a1e8f = (await _0x592afa.getAll(["threadID", "threadInfo"])).filter(_0x5a2bd9 => !!_0x5a2bd9.threadInfo);
- var _0x3ca4e5 = [];
- var _0x169b80 = '';
- var _0x3d6821 = 0;
- _0x4a1e8f.forEach(_0xb485db => {
- if ((_0xb485db.threadInfo.threadName || '').toLowerCase().includes(_0x3e6a59.toLowerCase())) {
- _0x3ca4e5.push({
- 'name': _0xb485db.threadInfo.threadName,
- 'id': _0xb485db.threadID
- });
- }
- });
- _0x3ca4e5.forEach(_0x1270a5 => _0x169b80 += "\n" + (_0x3d6821 += 1) + ". " + _0x1270a5.name + " - " + _0x1270a5.id);
- if (_0x3ca4e5.length > 0) {
- _0x1e262b.sendMessage("Result of search : " + _0x169b80, _0x4db658.threadID);
- } else {
- _0x1e262b.sendMessage("Not found", _0x4db658.threadID, _0x4db658.messageID);
- }
- } catch (_0x401164) {
- return _0x1e262b.sendMessage(_0x401164, _0x4db658.threadID);
- }
- break;
- case "namebox":
- try {
- _0x1e262b.setTitle('' + _0x4db658.body, _0x4db658.threadID, _0x4db658.messageID);
- return _0x1e262b.sendMessage("Changed the box name to " + _0x4db658.body, _0x4db658.threadID);
- } catch (_0x5dfeec) {
- return _0x1e262b.sendMessage("Error! An error occurred. Please try again later", _0x4db658.threadID);
- }
- break;
- case "emojibox":
- try {
- _0x1e262b.changeThreadEmoji(_0x4db658.body, _0x4db658.threadID, () => _0x1e262b.sendMessage("🔨 The bot successfully changed Emoji to: " + _0x4db658.body, _0x4db658.threadID, _0x4db658.messageID));
- } catch (_0x153b96) {
- _0x1e262b.sendMessage("Error! An error occurred. Please try again later", _0x4db658.threadID);
- }
- }
+
+module.exports.handleReply = async function ({ api, event, handleReply, Users, Threads }) {
+  const { threadID, messageID, senderID, body } = event;
+  const { userName } = global.data;
+  const list = [];
+  let indexNum = 1;
+
+  switch (handleReply.type) {
+    case "choose": {
+      switch (String(body || "").trim()) {
+        case "1": {
+          return api.sendMessage(
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» 🌟 ${toBold("Bot Prefix")}: ${toBold(global.config.PREFIX)}
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
+            threadID,
+            messageID
+          );
+        }
+
+        case "2": {
+          return api.sendMessage(
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» 🤖 ${toBold("Bot Name")}: ${toBold(global.config.BOTNAME)}
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
+            threadID,
+            messageID
+          );
+        }
+
+        case "3": {
+          const adminList = global.config.ADMINBOT || [];
+          const formattedAdmins = [];
+          for (const id of adminList) {
+            if (parseInt(id)) {
+              const name = (userName && userName.get(id)) || (await Users.getNameUser(id));
+              formattedAdmins.push(`» 👑 ${toBold(name)} - ${toBold(id)}`);
+            }
+          }
+          return api.sendMessage(
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» 📋 ${toBold("Bot Admins List")}
+${formattedAdmins.join("\n")}
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
+            threadID,
+            messageID
+          );
+        }
+
+        case "4": {
+          const langLabel = global.config.language === "vi" ? "Vietnamese" : global.config.language === "en" ? "English" : String(global.config.language || "Default");
+          return api.sendMessage(
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» 🌐 ${toBold("Language")}: ${toBold(langLabel)}
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
+            threadID,
+            messageID
+          );
+        }
+
+        case "5": {
+          return api.sendMessage(
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» ♻️ ${toBold("Auto-restart")}: প্রতিদিন ${toBold("12:00")} সময়ে
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
+            threadID,
+            messageID
+          );
+        }
+
+        case "6": {
+          return api.sendMessage(
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» 📦 ${toBold("Current Version")}: ${toBold(global.config.version)}
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
+            threadID,
+            messageID
+          );
+        }
+
+        case "7": {
+          const bannedUsers = global.data.userBanned.keys();
+          for (const uid of bannedUsers) {
+            const name = (userName && userName.get(uid)) || (await Users.getNameUser(uid));
+            list.push(`» ${toBold(`${indexNum++}.`)} ${toBold(name)}\n» 🆔 ${toBold("UID")}: ${toBold(uid)}`);
+          }
+          return api.sendMessage(
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» 🚫 ব্যান হওয়া ইউজার সংখ্যা: ${toBold(list.length)}
+${list.length ? list.join("\n") : "» কোনো ব্যান ইউজার নেই"}
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
+            threadID
+          );
+        }
+
+        case "8": {
+          const bannedThreads = global.data.threadBanned.keys();
+          for (const tid of bannedThreads) {
+            const tInfo = global.data.threadInfo && global.data.threadInfo.get(tid);
+            const tName = (tInfo && tInfo.threadName) || "নাম পাওয়া যায়নি";
+            list.push(`» ${toBold(`${indexNum++}.`)} ${toBold(tName)}\n» 🆔 ${toBold("TID")}: ${toBold(tid)}`);
+          }
+          return api.sendMessage(
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» 🚫 ব্যান হওয়া গ্রুপ সংখ্যা: ${toBold(list.length)}
+${list.length ? list.join("\n") : "» কোনো ব্যান গ্রুপ নেই"}
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
+            threadID
+          );
+        }
+
+        case "9": {
+          return api.sendMessage(
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» 📢 সব গ্রুপে পাঠানোর 
+» 🤡 নোটিফিকেশন লিখে রিপ্লাই দিন
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
+            threadID,
+            (error, info) => {
+              if (error) return;
+              global.client.handleReply.push({
+                name: this.config.name,
+                messageID: info.messageID,
+                author: senderID,
+                type: "sendnoti"
+              });
+            },
+            messageID
+          );
+        }
+
+        case "10": {
+          return api.sendMessage(
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» 🔍 ${toBold("Username")} লিখে এই মেসেজে রিপ্লাই দিন
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
+            threadID,
+            (error, info) => {
+              if (error) return;
+              global.client.handleReply.push({
+                name: this.config.name,
+                messageID: info.messageID,
+                author: senderID,
+                type: "getuid"
+              });
+            },
+            messageID
+          );
+        }
+
+        case "11": {
+          return api.sendMessage(
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» 🔍 গ্রুপের নাম লিখে 
+» 👏 এই মেসেজে রিপ্লাই দিন
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
+            threadID,
+            (error, info) => {
+              if (error) return;
+              global.client.handleReply.push({
+                name: this.config.name,
+                messageID: info.messageID,
+                author: senderID,
+                type: "gettidbox"
+              });
+            },
+            messageID
+          );
+        }
+
+        case "12": {
+          return api.sendMessage(
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» 😀 নতুন ${toBold("Emoji")} লিখে এই মেসেজে রিপ্লাই দিন
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
+            threadID,
+            (error, info) => {
+              if (error) return;
+              global.client.handleReply.push({
+                name: this.config.name,
+                messageID: info.messageID,
+                author: senderID,
+                type: "emojibox"
+              });
+            },
+            messageID
+          );
+        }
+
+        case "13": {
+          return api.sendMessage(
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» ✏️ গ্রুপের নতুন নাম লিখে 
+» 🐸 এই মেসেজে রিপ্লাই দিন
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
+            threadID,
+            (error, info) => {
+              if (error) return;
+              global.client.handleReply.push({
+                name: this.config.name,
+                messageID: info.messageID,
+                author: senderID,
+                type: "namebox"
+              });
+            },
+            messageID
+          );
+        }
+
+        case "14": {
+          const info = await api.getThreadInfo(threadID);
+          const totalMembers = info.participantIDs.length;
+          let maleCount = 0;
+          let femaleCount = 0;
+          for (const key in info.userInfo) {
+            const gender = info.userInfo[key].gender;
+            if (gender === "MALE") maleCount++;
+            else if (gender === "FEMALE") femaleCount++;
+          }
+          const adminCount = info.adminIDs.length;
+          const msgCount = info.messageCount;
+          const emoji = info.emoji || "—";
+          const threadName = info.threadName || "Unknown";
+          const approval = info.approvalMode === 0 ? "Turn off" : info.approvalMode === 1 ? "Turn on" : "N/A";
+
+          return api.sendMessage(
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» ✨ ${toBold("Name")}: ${toBold(threadName)}
+» 🆔 ${toBold("ID Box")}: ${toBold(threadID)}
+» 👀 ${toBold("Approve")}: ${toBold(approval)}
+» 😀 ${toBold("Emoji")}: ${emoji}
+» 👥 ${toBold("Members")}: ${toBold(totalMembers)}
+» 👦 ${toBold("Male")}: ${toBold(maleCount)}
+» 👩 ${toBold("Female")}: ${toBold(femaleCount)}
+» 👮 ${toBold("Admins")}: ${toBold(adminCount)}
+» 💬 ${toBold("Messages")}: ${toBold(msgCount)}
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
+            threadID
+          );
+        }
+
+        default:
+          return;
+      }
+    }
+
+    case "sendnoti": {
+      const allThreads = global.data.allThreadID || [];
+      const senderName = await Users.getNameUser(senderID);
+      let sentCount = 0;
+      const failedThreads = [];
+
+      for (const tid of allThreads) {
+        if (!(isNaN(parseInt(tid)) || tid == threadID)) {
+          api.sendMessage(
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» 📢 ${toBold("Notice from Admin")}: ${toBold(senderName)}
+» 📝 ${body}
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
+            tid,
+            (err) => {
+              if (err) failedThreads.push(tid);
+            }
+          );
+          sentCount++;
+          await new Promise((resolve) => setTimeout(resolve, 500));
+        }
+      }
+
+      return api.sendMessage(
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» ✅ সফলভাবে পাঠানো হয়েছে: ${toBold(sentCount)} গ্রুপে
+» ❌ ব্যর্থ হয়েছে: ${toBold(failedThreads.length)} গ্রুপে
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
+        threadID,
+        messageID
+      );
+    }
+
+    case "getuid": {
+      api.getUserID(String(body || ""), (err, res) => {
+        if (err || !res || res.length === 0) {
+          return api.sendMessage(
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» ❌ কোনো ${toBold("UID")} পাওয়া যায়নি
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
+            threadID,
+            messageID
+          );
+        }
+        const results = res.map((u) => `» 👤 ${toBold("Name")}: ${toBold(u.name)}\n» 🆔 ${toBold("UID")}: ${toBold(u.userID)}`).join("\n");
+        return api.sendMessage(
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+${results}
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
+          threadID
+        );
+      });
+      break;
+    }
+
+    case "gettidbox": {
+      try {
+        const query = String(body || "").toLowerCase();
+        const allBoxes = (await Threads.getAll(["threadID", "threadInfo"])).filter((item) => !!item.threadInfo);
+        const matched = allBoxes
+          .filter((item) => (item.threadInfo.threadName || "").toLowerCase().includes(query))
+          .map((item, idx) => `» ${toBold(`${idx + 1}.`)} ${toBold(item.threadInfo.threadName || "Unknown")} - ${toBold(item.threadID)}`);
+
+        if (matched.length > 0) {
+          return api.sendMessage(
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» 🔎 ${toBold("Search Result")}
+${matched.join("\n")}
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
+            threadID
+          );
+        }
+        return api.sendMessage(
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» ❌ কোনো গ্রুপ পাওয়া যায়নি
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
+          threadID,
+          messageID
+        );
+      } catch (e) {
+        return api.sendMessage(
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» ❌ ${toBold("Error")}: তথ্য খুঁজতে সমস্যা হয়েছে
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
+          threadID
+        );
+      }
+    }
+
+    case "namebox": {
+      try {
+        const newName = String(body || "");
+        api.setTitle(newName, threadID, messageID);
+        return api.sendMessage(
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» ✅ গ্রুপের নাম পরিবর্তন হয়েছে
+» 📝 ${toBold("New Name")}: ${toBold(newName)}
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
+          threadID
+        );
+      } catch (e) {
+        return api.sendMessage(
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» ❌ গ্রুপের নাম পরিবর্তন ব্যর্থ হয়েছে
+» 🔁 পরে আবার চেষ্টা করুন
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
+          threadID
+        );
+      }
+    }
+
+    case "emojibox": {
+      try {
+        const newEmoji = String(body || "").trim();
+        api.changeThreadEmoji(newEmoji, threadID, () => {
+          api.sendMessage(
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» ✅ গ্রুপের ${toBold("Emoji")} পরিবর্তন হয়েছে
+» 😀 ${toBold("New Emoji")}: ${newEmoji}
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
+            threadID,
+            messageID
+          );
+        });
+      } catch (e) {
+        api.sendMessage(
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» ❌ ${toBold("Emoji")} পরিবর্তন ব্যর্থ হয়েছে
+» 🔁 পরে আবার চেষ্টা করুন
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
+          threadID
+        );
+      }
+      break;
+    }
+  }
 };
