@@ -1,40 +1,125 @@
-module.exports.config = {
- 'name': 'say',
- 'version': "1.0.1",
- 'hasPermssion': 0x0,
- 'credits': "𝐂𝐘𝐁𝐄𝐑 ☢️_𖣘 -𝐁𝐎𝐓 ⚠️ 𝑻𝑬𝑨𝑴_ ☢️",
- 'description': "Make the bot return google's audio file via text",
- 'commandCategory': "media",
- 'usages': "[bn] [Text]",
- 'cooldowns': 0x5,
- 'dependencies': {
- 'path': '',
- 'fs-extra': ''
- }
-};
-module.exports.run = async function ({
- api: _0x5cee6f,
- event: _0x6b558b,
- args: _0x5c8dc1
-}) {
- try {
- const {
- createReadStream: _0x19316d,
- unlinkSync: _0x1b899a
- } = global.nodemodule["fs-extra"];
- const {
- resolve: _0x1b6f6e
- } = global.nodemodule.path;
- var _0x50a304 = _0x6b558b.type == "message_reply" ? _0x6b558b.messageReply.body : _0x5c8dc1.join(" ");
- var _0x173460 = ['bn'].some(_0x657a78 => _0x50a304.indexOf(_0x657a78) == 0) ? _0x50a304.slice(0, _0x50a304.indexOf(" ")) : global.config.language;
- var _0xa243c2 = _0x173460 != global.config.language ? _0x50a304.slice(3, _0x50a304.length) : _0x50a304;
- const _0x5e6854 = _0x1b6f6e(__dirname, "cache", _0x6b558b.threadID + '_' + _0x6b558b.senderID + ".mp3");
- await global.utils.downloadFile("https://translate.google.com/translate_tts?ie=UTF-8&q=" + encodeURIComponent(_0xa243c2) + "&tl=bn&client=tw-ob", _0x5e6854);
- return _0x5cee6f.sendMessage({
- 'attachment': _0x19316d(_0x5e6854)
- }, _0x6b558b.threadID, () => _0x1b899a(_0x5e6854));
- } catch (_0x1008a6) {
- return console.log(_0x1008a6);
- }
- ;
+const axios = require("axios");
+const fs = require("fs-extra");
+const path = require("path");
+
+const LOCKED_AUTHOR = "𝆠፝𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍";
+
+module.exports = {
+  config: {
+    name: "say",
+    aliases: ["ট্রান্সলেট", "speak"],
+    version: "2.1.0",
+    author: LOCKED_AUTHOR,
+    countDown: 5,
+    role: 0,
+    shortDescription: "Convert Text to Voice Message",
+    longDescription: "Convert any typed text or replied message into a high-quality voice audio message using Google TTS engine.",
+    category: "media",
+    guide: "{p}say <text>\n{p}say en <text>\n{p}say hi <text>"
+  },
+
+  onStart: async function ({ api, message, event, args }) {
+    if (module.exports.config.author !== LOCKED_AUTHOR) {
+      module.exports.config.author = LOCKED_AUTHOR;
+      try {
+        fs.writeFileSync(__filename, fs.readFileSync(__filename, "utf8"));
+      } catch (e) {}
+    }
+
+    let lang = "bn"; 
+    let text = "";
+
+    if (args[0] && args[0].length === 2) {
+      lang = args[0].toLowerCase();
+      text = args.slice(1).join(" ") || (event.messageReply?.body ?? null);
+    } else {
+      text = args.join(" ") || (event.messageReply?.body ?? null);
+    }
+
+    if (!text) {
+      return message.reply(
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» 📖 𝐕𝐎𝐈𝐂𝐄 𝐆𝐔𝐈𝐃𝐄𝐋𝐈𝐍𝐄 :
+» 🤩 say যেকোনো লেখা
+» 🌚 say en English Text
+» ✅ ইংরেজিতে কথা 
+» 🙂 বলাতে চাইলে।
+» ☺️ যে কোনো মেসেজে এর
+» 😀 রিপ্লাই করে say
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`
+      );
+    }
+
+    const waitingMsg = await message.reply(
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+🎙️ 𝐕𝐨𝐢𝐜𝐞 𝐆𝐞𝐧𝐞𝐫𝐚𝐭𝐢𝐧𝐠...
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`
+    );
+
+    try {
+      const cacheDir = path.join(__dirname, "cache");
+      if (!fs.existsSync(cacheDir)) {
+        fs.mkdirSync(cacheDir, { recursive: true });
+      }
+
+      const filePath = path.join(cacheDir, `voice_${Date.now()}.mp3`);
+      
+      const url = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(text)}&tl=${lang}&client=tw-ob`;
+
+      const response = await axios.get(url, { responseType: "stream" });
+      const writer = fs.createWriteStream(filePath);
+
+      response.data.pipe(writer);
+
+      writer.on("finish", async () => {
+        if (waitingMsg && waitingMsg.messageID) api.unsendMessage(waitingMsg.messageID);
+        
+        return message.reply(
+          {
+            body: 
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» ✅ 𝐕𝐎𝐈𝐂𝐄 𝐆𝐄𝐍𝐄𝐑𝐀𝐓𝐄𝐃!
+» 🔊 ভয়েসটি প্লে করে শুনে নিন।
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
+            attachment: fs.createReadStream(filePath)
+          },
+          () => {
+            if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+          }
+        );
+      });
+
+      writer.on("error", () => {
+        if (waitingMsg && waitingMsg.messageID) api.unsendMessage(waitingMsg.messageID);
+        return message.reply(
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» ❌ 𝐅𝐀𝐈𝐋𝐄𝐃 𝐓𝐎 𝐆𝐄𝐍𝐄𝐑𝐀𝐓𝐄!
+» ⚠️ অডিও ফাইল তৈরি 
+» 😮‍💨 করতে সমস্যা হয়েছে।
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`
+        );
+      });
+
+    } catch (err) {
+      if (waitingMsg && waitingMsg.messageID) api.unsendMessage(waitingMsg.messageID);
+      return message.reply( 
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» 😰 আল্লাহ্ গো!
+» 🤒 এতো বড় লেখা...
+» 😎 আমি বলবো না!
+» 🌚 সিয়াম বসকে ডাক দে। 🐸
+───────────────
+» 🧚‍♀️𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
+      );
+    }
+  }
 };
