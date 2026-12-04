@@ -1,13 +1,11 @@
-const num = 6;     // ৬টা কমান্ড দিলেই ব্যান
-const timee = 60;  // ৬০ সেকেন্ড (১ মিনিট) এর মধ্যে
-
-const CREDIT = "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐";
+const num = 6;
+const timee = 60;
 
 module.exports.config = {
   name: "spamban",
   version: "2.1.0",
   hasPermssion: 0,
-  credits: CREDIT,
+  credits: "𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍",
   description: `১ মিনিটে ${num}টি কমান্ড দিলে অটো ব্যান`,
   commandCategory: "System",
   usages: "x",
@@ -16,15 +14,14 @@ module.exports.config = {
 
 module.exports.run = async function ({ api, event }) {
   const msg =
-`╭──────────────────╮
-   🛡️ 𝗔𝗡𝗧𝗜 𝗦𝗣𝗔𝗠 𝗦𝗬𝗦𝗧𝗘𝗠
-╰──────────────────╯
-┏━━━━━━━━━━━━━━━━┓
-┃ ⏱️ সময়: ${timee} সেকেন্ড
-┃ 🚫 লিমিট: ${num}টি কমান্ড
-┃ ⚠️ লিমিট পার হলে অটো ব্যান
-┗━━━━━━━━━━━━━━━━┛
-👑 ${CREDIT}`;
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» 🛡️ 𝐀𝐧𝐭𝐢 𝐒𝐩𝐚𝐦 𝐒𝐲𝐬𝐭𝐞𝐦
+» ⏱️ 𝐓𝐈𝐌𝐄: ${timee} সেকেন্ড
+» 🚫 𝐋𝐈𝐌𝐈𝐓: ${num}টি কমান্ড
+» ⚠️ লিমিট পার হলে অটো ব্যান
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`;
   return api.sendMessage(msg, event.threadID, event.messageID);
 };
 
@@ -40,7 +37,6 @@ module.exports.handleEvent = async function ({ Users, Threads, api, event }) {
   const now = Date.now();
   let rec = global.client.autoban[senderID];
 
-  // নতুন ইউজার বা সময় শেষ হলে রিসেট
   if (!rec || rec.timeStart + timee * 1000 <= now) {
     global.client.autoban[senderID] = { timeStart: now, number: 1 };
     return;
@@ -49,7 +45,6 @@ module.exports.handleEvent = async function ({ Users, Threads, api, event }) {
   rec.number++;
   if (rec.number < num) return;
 
-  // ---- ব্যান শুরু ----
   const dataUser = (await Users.getData(senderID)) || {};
   const data = dataUser.data || {};
   if (data.banned == true) return;
@@ -73,30 +68,30 @@ module.exports.handleEvent = async function ({ Users, Threads, api, event }) {
   global.client.autoban[senderID] = { timeStart: now, number: 0 };
 
   const userMsg =
-`╭━━━━━━━━━━━━━━━━━╮
-   🚫 𝗨𝗦𝗘𝗥 𝗕𝗔𝗡𝗡𝗘𝗗 🚫
-╰━━━━━━━━━━━━━━━━━╯
-👤 নাম: ${dataUser.name || "Unknown"}
-🆔 আইডি: ${senderID}
-📛 কারণ: ${reason}
-🕒 সময়: ${timeDate}
-━━━━━━━━━━━━━━━━━
-✅ অ্যাডমিনকে রিপোর্ট করা হয়েছে
-👑 ${CREDIT}`;
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» 🚫 𝐔𝐬𝐞𝐫 𝐁𝐚𝐧𝐧𝐞𝐝
+» 👤 𝐍𝐀𝐌𝐄: ${dataUser.name || "Unknown"}
+» 🆔 𝐔𝐒𝐄𝐑 𝐈𝐃: ${senderID}
+» 📛 𝐑𝐄𝐀𝐒𝐎𝐍: ${reason}
+» 🕒 𝐓𝐈𝐌𝐄: ${timeDate}
+» ✅ রিপোর্ট করা হয়েছে
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`;
 
   api.sendMessage(userMsg, threadID, () => {
     const adminMsg =
-`╭━━━━━━━━━━━━━━━━━╮
-   🚨 𝗦𝗣𝗔𝗠 𝗥𝗘𝗣𝗢𝗥𝗧 🚨
-╰━━━━━━━━━━━━━━━━━╯
-👤 নাম: ${dataUser.name || "Unknown"}
-🆔 ইউজার আইডি: ${senderID}
-💬 গ্রুপ: ${namethread}
-🆔 গ্রুপ আইডি: ${threadID}
-📛 কারণ: ${reason}
-🕒 সময়: ${timeDate}
-━━━━━━━━━━━━━━━━━
-👑 ${CREDIT}`;
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» 🚨 𝐒𝐩𝐚𝐦 𝐑𝐞𝐩𝐨𝐫𝐭
+» 👤 𝐍𝐀𝐌𝐄: ${dataUser.name || "Unknown"}
+» 🆔 𝐔𝐒𝐄𝐑 𝐈𝐃: ${senderID}
+» 💬 𝐆𝐑𝐎𝐔𝐏: ${namethread}
+» 🆔 𝐆𝐑𝐎𝐔𝐏 𝐈𝐃: ${threadID}
+» 📛 𝐑𝐄𝐀𝐒𝐎𝐍: ${reason}
+» 🕒 𝐓𝐈𝐌𝐄: ${timeDate}
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`;
     for (const ad of global.config.ADMINBOT) api.sendMessage(adminMsg, ad);
   });
 };
