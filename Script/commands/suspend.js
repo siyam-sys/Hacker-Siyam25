@@ -6,15 +6,15 @@ const { createCanvas, loadImage } = require("canvas");
 
 const CREDIT = "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐";
 
-// ক্রেডিটের SHA-256 হ্যাশ (ক্রেডিট বদলালে এটা মিলবে না)
+
 const CREDIT_HASH = "8f74924e81a157abaf089d90717e48a4949617a7379d20a2df567cb0ab0dad81";
 
-// টোকেন: পারলে environment variable ব্যবহার করুন (FB_TOKEN)
+
 const TOKEN = process.env.FB_TOKEN || "6628568379%7Cc1e620fa708a1d5696fb991c1bde5662";
 
 const sha = s => crypto.createHash("sha256").update(String(s), "utf8").digest("hex");
 
-// ক্রেডিট ঠিক আছে কিনা যাচাই (কনস্ট্যান্ট + config দুটোই)
+
 function creditOk() {
   try {
     return (
