@@ -1,6 +1,6 @@
 // ══════════════════════════════════════════════
 // Credit : 乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐
-// includes/Juwel_uptimekeeper.js — রিডিপ্লয়/কোড এডিটে আপটাইম ধরে রাখে
+// includes/siyam_uptimekeeper.js — রিডিপ্লয়/কোড এডিটে আপটাইম ধরে রাখে
 //
 //  • প্রতি ১৫ সেকেন্ডে "এখনও বেঁচে আছি" (lastAlive) সময় সেভ করে
 //  • বট নতুন করে চালু হলে আগের আপটাইম চলতে থাকে — মেন প্রজেক্ট/ইভেন্ট/কমান্ড যেখানেই কোড
@@ -14,7 +14,7 @@
 //   ২) RAILWAY_VOLUME_MOUNT_PATH        — Railway Volume যোগ করলে অটো সেট হয়
 //   ৩) RENDER_DISK_PATH                 — Render Disk
 //   ৪) UPSTASH_REDIS_REST_URL + _TOKEN  — ফ্রি Redis (Volume ছাড়া রিডিপ্লয়েও টিকে থাকে)
-//   ৫) Telegram বটের description (অটো) — JUWEL_ALERT-এর TG_TOKEN থাকলেই সময় সেভ হয়;
+//   ৫) Telegram বটের description (অটো) — siyam_ALERT-এর TG_TOKEN থাকলেই সময় সেভ হয়;
 //        চ্যাটে কোনো মেসেজ/নোটিফিকেশন যায় না; Volume ছাড়াই রিডিপ্লয়ে টিকে থাকে
 //   ৬) Script/commands/cache            — শুধু একই কন্টেইনারে রিস্টার্টে টিকে (রিডিপ্লয়ে না)
 //
@@ -61,19 +61,19 @@ if (global.__uptimeKeeper) {
   const FILE = path.join(DIR, "uptime_state.json");
   // ব্যাকআপ কপি (প্রজেক্ট ফোল্ডারের বাইরে) — ফাইল এডিট/ফোল্ডার রিফ্রেশে মুছে গেলেও টিকে থাকবে
   const ALL_FILES = [FILE];
-  try { ALL_FILES.push(path.join(os.tmpdir(), "juwel_uptime", "uptime_state.json")); } catch (_) {}
-  try { const h = os.homedir(); if (h) ALL_FILES.push(path.join(h, ".juwel_uptime", "uptime_state.json")); } catch (_) {}
+  try { ALL_FILES.push(path.join(os.tmpdir(), "siyam_uptime", "uptime_state.json")); } catch (_) {}
+  try { const h = os.homedir(); if (h) ALL_FILES.push(path.join(h, ".siyam_uptime", "uptime_state.json")); } catch (_) {}
 
   const REDIS_URL = (process.env.UPSTASH_REDIS_REST_URL || "").replace(/\/+$/, "");
   const REDIS_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || "";
   const REDIS_KEY = "bot:uptime_state";
   const useRedis = !!(REDIS_URL && REDIS_TOKEN);
 
-  // ---- Telegram (অটো): env অথবা config.json -> JUWEL_ALERT ----
-  let TG_TOKEN = process.env.JUWEL_TG_TOKEN || "", TG_CHAT = process.env.JUWEL_TG_CHAT || "";
+  // ---- Telegram (অটো): env অথবা config.json -> siyam_ALERT ----
+  let TG_TOKEN = process.env.siyam_TG_TOKEN || "", TG_CHAT = process.env.siyam_TG_CHAT || "";
   if (!TG_TOKEN || !TG_CHAT) {
     try {
-      const c = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "config.json"), "utf8")).JUWEL_ALERT || {};
+      const c = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "config.json"), "utf8")).siyam_ALERT || {};
       TG_TOKEN = TG_TOKEN || String(c.TG_TOKEN || "").trim();
       TG_CHAT = TG_CHAT || String(c.TG_CHAT || "").trim();
     } catch (_) {}
@@ -274,7 +274,7 @@ if (global.__uptimeKeeper) {
   console.log(
     "[UPTIME] " + (restored ? "আগের আপটাইম ধরে রাখা হয়েছে (" + ago() + "s)" : "নতুন আপটাইম শুরু") +
     " | সেভ: " + (useRedis ? "Redis" : useTg ? "Telegram" : DIR) +
-    (persistent ? "" : " | ⚠️ রিডিপ্লয়ে টিকবে না — config.json-এ JUWEL_ALERT (TG) দিন")
+    (persistent ? "" : " | ⚠️ রিডিপ্লয়ে টিকবে না — config.json-এ siyam_ALERT (TG) দিন")
   );
 
   // Railway-তে Volume না থাকলে লগে সহজ ধাপ দেখানো (ইউজাররা যাতে নিজেরাই ঠিক করতে পারে)

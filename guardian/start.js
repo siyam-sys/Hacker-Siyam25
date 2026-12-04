@@ -6,7 +6,7 @@
  * বট + গার্ডিয়ান একসাথে।  চালান:  node guardian/start.js   (npm start-এর বদলে)
  *
  *  1. বট চালুর আগে একবার কুকি চেক/রিফ্রেশ (ফেল করলেও বট চালু হয়)
- *  2. Juwel.js চালায় — বটের আউটপুট হুবহু আগের মতোই দেখায়
+ *  2. siyam.js চালায় — বটের আউটপুট হুবহু আগের মতোই দেখায়
  *  3. পিছনে প্রতি ~15 মিনিটে ব্রাউজার থেকে কুকি সিঙ্ক
  *  4. বটের লগে "সেশন মৃত" ধরা পড়লে সাথে সাথে রিফ্রেশ; তারপরও বট লগইন না করলে বট রিস্টার্ট
  */
@@ -88,23 +88,23 @@ function mirrorToVolume() {
 }
 
 // ───────── কুকি Telegram-এও ব্যাকআপ (কোনো এক্সট্রা সেটআপ ছাড়াই) ─────────
-// config.json-এর JUWEL_ALERT-এ TG_TOKEN ও TG_CHAT দেওয়া থাকলে কুকি ফাইলটা আপনার নিজের Telegram চ্যাটে পিন করা থাকে।
+// config.json-এর siyam_ALERT-এ TG_TOKEN ও TG_CHAT দেওয়া থাকলে কুকি ফাইলটা আপনার নিজের Telegram চ্যাটে পিন করা থাকে।
 // রিস্টার্ট/রিডিপ্লয়ে সার্ভারের ফাইল মুছে গেলেও নতুন লগইন ছাড়াই কুকি ফিরে আসে (বারবার নতুন লগইন = ক্যাপচা)।
 // বন্ধ করতে: config.json-এ "FB_COOKIE_TG_BACKUP": false  অথবা env FB_COOKIE_TG_BACKUP=0
 const crypto = require('crypto');
-let TG_TOKEN = process.env.JUWEL_TG_TOKEN || '';
-let TG_CHAT = process.env.JUWEL_TG_CHAT || '';
+let TG_TOKEN = process.env.siyam_TG_TOKEN || '';
+let TG_CHAT = process.env.siyam_TG_CHAT || '';
 let TG_BACKUP_ON = String(process.env.FB_COOKIE_TG_BACKUP || '0') === '1'; // ডিফল্ট বন্ধ — কুকি সংবেদনশীল, গ্রুপে গেলে সবাই নিতে পারে
 let TG_ALERTS_ON = String(process.env.FB_TG_ALERTS || '0') === '1'; // গার্ডিয়ানের নোটিশ — ডিফল্টে বন্ধ, কোনো মেসেজ যায় না
 try {
   const _c = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'config.json'), 'utf8'));
-  const a = _c.JUWEL_ALERT || {};
+  const a = _c.siyam_ALERT || {};
   TG_TOKEN = TG_TOKEN || String(a.TG_TOKEN || '').trim();
   TG_CHAT = TG_CHAT || String(a.TG_CHAT || '').trim();
   if (_c.FB_COOKIE_TG_BACKUP === true) TG_BACKUP_ON = true;
   if (_c.FB_TG_ALERTS === true) TG_ALERTS_ON = true;
 } catch (_) {}
-const TG_API = (process.env.JUWEL_TG_API || 'https://api.telegram.org').replace(/\/+$/, '');
+const TG_API = (process.env.siyam_TG_API || 'https://api.telegram.org').replace(/\/+$/, '');
 const TG_READY = () => !!(TG_TOKEN && TG_CHAT);
 const OWNER = () => crypto.createHash('sha256').update(String(cfg.email || '').toLowerCase()).digest('hex').slice(0, 16);
 const sha = (x) => crypto.createHash('sha256').update(x).digest('hex');
@@ -331,10 +331,10 @@ function pipeLines(stream, sink) {
 }
 
 function startBot() {
-  bot = spawn(process.execPath, [path.join(ROOT, 'Juwel.js')], {
+  bot = spawn(process.execPath, [path.join(ROOT, 'siyam.js')], {
     cwd: ROOT,
     stdio: ['inherit', 'pipe', 'pipe'],
-    env: { ...process.env, JUWEL_GUARDED: '1', ...(process.stdout.isTTY ? { FORCE_COLOR: '1' } : {}) }
+    env: { ...process.env, siyam_GUARDED: '1', ...(process.stdout.isTTY ? { FORCE_COLOR: '1' } : {}) }
   });
   pipeLines(bot.stdout, process.stdout);
   pipeLines(bot.stderr, process.stderr);

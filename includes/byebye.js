@@ -55,8 +55,8 @@ const ON_WORDS = ["bot on", "boton", "বট অন", "বটঅন"];
 const OFF_WORDS = ["bot off", "botoff", "বট অফ", "বটঅফ"];
 const STATUS_WORDS = ["bot status", "botstatus", "বট স্ট্যাটাস"];
 
-// আপটাইম এখন Juwel_uptimekeeper-এ সেভ হয়, তাই রিডিপ্লয়/কোড এডিটে হারায় না
-const _keeper = require("./Juwel_uptimekeeper");
+// আপটাইম এখন siyam_uptimekeeper-এ সেভ হয়, তাই রিডিপ্লয়/কোড এডিটে হারায় না
+const _keeper = require("./siyam_uptimekeeper");
 
 let state = { enabled: true, offAt: null, offBy: null };
 try {
