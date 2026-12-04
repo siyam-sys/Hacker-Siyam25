@@ -1,5 +1,5 @@
 // ══════════════════════════════════════════════
-// Credit : 乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐
+// Credit : SIYAM
 // includes/siyam_uptimekeeper.js — রিডিপ্লয়/কোড এডিটে আপটাইম ধরে রাখে
 //
 //  • প্রতি ১৫ সেকেন্ডে "এখনও বেঁচে আছি" (lastAlive) সময় সেভ করে
@@ -24,8 +24,8 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 
-const CREDIT = "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐";
-const CREDIT_HASH = "8f74924e81a157abaf089d90717e48a4949617a7379d20a2df567cb0ab0dad81";
+const CREDIT = "SIYAM";
+const CREDIT_HASH = "68bf0ccae7c0e002e7057cc5f3bc6db3bee0f39e9d41492e2231ec32b75a7f3c";
 const sha = (s) => crypto.createHash("sha256").update(String(s == null ? "" : s).normalize("NFC")).digest("hex");
 
 // ক্রেডিট ঠিক আছে কিনা: কনস্ট্যান্টের হ্যাশ মিলতে হবে + ফাইলের হেডারেও ক্রেডিট থাকতে হবে

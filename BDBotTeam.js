@@ -1,5 +1,5 @@
 /**
- * Credit: 乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐
+ * Credit: SIYAM
  * Team  : বিডি বট টিম (BD Bot Team)
  *
  * BDBotTeam.js — মেমোরি ম্যানেজমেন্ট (রুট ফোল্ডারে siyamKeepalive.js-এর পাশে)
@@ -284,7 +284,7 @@ function start() {
 
   global.siyamMemory = { stats, format, cleanup: () => cleanup("ম্যানুয়াল"), limitMB, heapLimitMB };
 
-  log(`চালু ✅ | Credit: 乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐ | বিডি বট টিম\n[BD Bot Team] ${format()} | সফট ${Math.round(SOFT * 100)}% / হার্ড ${Math.round(HARD * 100)}%` +
+  log(`চালু ✅ | Credit: SIYAM | বিডি বট টিম\n[BD Bot Team] ${format()} | সফট ${Math.round(SOFT * 100)}% / হার্ড ${Math.round(HARD * 100)}%` +
       (typeof global.gc === "function" ? "" : " | ⚠️ --expose-gc নেই (GC ক্লিন সীমিত)"));
 }
 

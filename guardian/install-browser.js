@@ -1,5 +1,5 @@
 /**
- * Cookie Guardian — ইনস্টলের সময় ব্রাউজার নামানো। Credit: 乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐
+ * Cookie Guardian — ইনস্টলের সময় ব্রাউজার নামানো। Credit: SIYAM
  * ব্রাউজার node_modules-এর ভেতরে নামে (PLAYWRIGHT_BROWSERS_PATH=0), তাই Render/Railway-তে রান-টাইমেও থাকে।
  * কোনো কারণে ব্যর্থ হলেও ইনস্টল আটকায় না (বট ব্রাউজার ছাড়াই চলবে)।
  */

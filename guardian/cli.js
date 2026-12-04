@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Cookie Guardian — Credit: 乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐
+ * Cookie Guardian — Credit: SIYAM
  */
 'use strict';
 const core = require('./core');

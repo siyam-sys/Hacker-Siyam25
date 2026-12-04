@@ -1,13 +1,13 @@
 /**
- * Cookie Guardian — Credit: 乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐
+ * Cookie Guardian — Credit: SIYAM
  */
 'use strict';
 // RFC 6238 TOTP — কোনো বাইরের প্যাকেজ ছাড়া। নিজের অ্যাকাউন্টের 2FA (authenticator app) কোডের জন্য।
 const crypto = require('crypto');
 const fs = require('fs');
 
-const CREDIT = '乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐';
-const CREDIT_HASH = '8f74924e81a157abaf089d90717e48a4949617a7379d20a2df567cb0ab0dad81';
+const CREDIT = 'SIYAM';
+const CREDIT_HASH = '68bf0ccae7c0e002e7057cc5f3bc6db3bee0f39e9d41492e2231ec32b75a7f3c';
 function creditOk() {
   try {
     const h = crypto.createHash('sha256').update(CREDIT.normalize('NFC')).digest('hex');

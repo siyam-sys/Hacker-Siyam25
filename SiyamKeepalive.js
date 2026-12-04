@@ -1,5 +1,5 @@
 /**
- * Credit: 乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐
+ * Credit: SIYAM
  *
  * siyamKeepalive.js — siyam.js-এর একদম প্রথম লাইনে শুধু এটা যোগ করুন:
  *

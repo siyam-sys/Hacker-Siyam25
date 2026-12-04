@@ -1,5 +1,5 @@
 /**
- * Cookie Guardian — Credit: 乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐
+ * Cookie Guardian — Credit: SIYAM
  */
 'use strict';
 /**
@@ -25,8 +25,8 @@ try {
   console.error('[guardian] ⛔ গার্ডিয়ান ফাইল লোড হয়নি (' + (e && e.message) + ') — অটো-কুকি বন্ধ, বট সাধারণভাবে চালু হচ্ছে');
 }
 
-const CREDIT = '乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐';
-const CREDIT_HASH = '8f74924e81a157abaf089d90717e48a4949617a7379d20a2df567cb0ab0dad81';
+const CREDIT = 'SIYAM';
+const CREDIT_HASH = '68bf0ccae7c0e002e7057cc5f3bc6db3bee0f39e9d41492e2231ec32b75a7f3c';
 const _sha = (x) => require('crypto').createHash('sha256').update(String(x).normalize('NFC')).digest('hex');
 const CREDIT_OK = !!core && _sha(CREDIT) === CREDIT_HASH && core.creditOk();
 const cfg = core
