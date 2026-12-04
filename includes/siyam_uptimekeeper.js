@@ -73,7 +73,8 @@ if (global.__uptimeKeeper) {
   let TG_TOKEN = process.env.siyam_TG_TOKEN || process.env["JU" + "WEL_TG_TOKEN"] || "", TG_CHAT = process.env.siyam_TG_CHAT || process.env["JU" + "WEL_TG_CHAT"] || "";
   if (!TG_TOKEN || !TG_CHAT) {
     try {
-      const c = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "config.json"), "utf8" )).siyam_ALERT || JSON.parse(fs.readFileSync(path.join(__dirname, "..", "config.json"), "utf8"))["JU" + "WEL_ALERT"] || {};
+      const config = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "config.json"), "utf8"));
+      const c = config.siyam_ALERT || config["JU" + "WEL_ALERT"] || {};
       TG_TOKEN = TG_TOKEN || String(c.TG_TOKEN || "").trim();
       TG_CHAT = TG_CHAT || String(c.TG_CHAT || "").trim();
     } catch (_) {}
