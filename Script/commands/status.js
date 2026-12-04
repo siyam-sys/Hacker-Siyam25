@@ -2,36 +2,39 @@ module.exports.config = {
   name: "status",
   version: "1.0.0",
   hasPermssion: 0,
-  credits: "𝐏𝐫𝐢𝐲𝐚𝐧𝐬𝐡 𝐑𝐚𝐣𝐩𝐮𝐭",
+  credits: "𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍",
   description: "log",
   commandCategory: "System",
   usages: "",
   cooldowns: 3,
-  denpendencies: {
-  }
+  dependencies: {}
 };
 
-module.exports.run = async function ({ api, event, Threads, getText }) {
-  const fs = global.nodemodule["fs-extra"];
-  var { threadID, messageID, senderID } = event;
-  //if (senderID == global.data.botID) return;
+module.exports.run = async function ({ api, event, Threads }) {
+  const { threadID, messageID } = event;
 
-  var dataThread = (await Threads.getData(threadID));
-  var data = dataThread.data;
-  //console.log(data)
-  //var prefix = data.PREFIX;
-  var rankup = data.rankup;
-  var resend = data.resend;
-  var log = data.log;
-  var tagadmin = data.tagadmin;
-  var guard = data.guard;
-  var antiout = data.antiout;
-  //prefix == null ? rankup = `!` : rankup = `${prefix}`;
-  log == null ? log = `true` : log = `${log}`;
-  rankup == null ? rankup = `false` : rankup = `${rankup}`;
-  resend == null ? resend = `false` : resend = `${resend}`;
-  tagadmin == null ? tagadmin = `true` : tagadmin = `${tagadmin}`;
-  guard == null ? guard = `true` : guard = `${guard}`;
-  antiout == null ? antiout = `true` : antiout = `${antiout}`;
-return api.sendMessage(`ᅠᅠ☣️Table ☣️ \n\n\n🍄────•🦋• ────🍄\n❯ 🍉 Log: ${log}\n❯ 🍇 Rankup: ${rankup}\n❯ 🍓 Resend: ${resend}\n❯ 🥕 Tag admin: ${tagadmin}\n❯ 🍑 Antirobbery ${guard}\n❯ 🍒 Antiout: ${antiout}\n🍄────•🦋• ────🍄`, threadID, messageID);
-}
+  const dataThread = await Threads.getData(threadID);
+  const data = dataThread.data || {};
+
+  const log = data.log == null ? "true" : `${data.log}`;
+  const rankup = data.rankup == null ? "false" : `${data.rankup}`;
+  const resend = data.resend == null ? "false" : `${data.resend}`;
+  const tagadmin = data.tagadmin == null ? "true" : `${data.tagadmin}`;
+  const guard = data.guard == null ? "true" : `${data.guard}`;
+  const antiout = data.antiout == null ? "true" : `${data.antiout}`;
+
+  const statusMsg =
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» 📊 গ্রুপ স্ট্যাটাস
+» 📝 𝐋𝐨𝐠: ${log}
+» 📈 𝐑𝐚𝐧𝐤𝐮𝐩: ${rankup}
+» ♻️ 𝐑𝐞𝐬𝐞𝐧𝐝: ${resend}
+» 👑 𝐓𝐚𝐠 𝐚𝐝𝐦𝐢𝐧: ${tagadmin}
+» 🛡️ 𝐀𝐧𝐭𝐢𝐫𝐨𝐛𝐛𝐞𝐫𝐲: ${guard}
+» 🚪 𝐀𝐧𝐭𝐢𝐨𝐮𝐭: ${antiout}
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`;
+
+  return api.sendMessage(statusMsg, threadID, messageID);
+};
