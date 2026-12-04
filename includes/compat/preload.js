@@ -1,6 +1,6 @@
 // 🔧 includes/compat/preload.js
 //
-// মিরাই + গড হাইব্রিড লেয়ার — Juwel.js বটকে `node --require includes/compat/preload.js Main.js`
+// মিরাই + গড হাইব্রিড লেয়ার — siyam.js বটকে `node --require includes/compat/preload.js Main.js`
 // দিয়ে চালায়, তাই Main.js (এনক্রিপ্ট করা, এডিট করা যায় না) কোনো ফাইল লোড করার আগেই এটা চালু হয়।
 //
 // কী করে:
@@ -14,7 +14,7 @@
 
 const Module = require("module");
 const path = require("path");
-require("../Juwel_uptimekeeper"); // আপটাইম রিডিপ্লয়েও ধরে রাখে
+require("../siyam_uptimekeeper"); // আপটাইম রিডিপ্লয়েও ধরে রাখে
 const runtime = require("./goatRuntime");
 
 const COMMANDS_DIR = path.sep + path.join("Script", "commands") + path.sep;
