@@ -3,7 +3,7 @@ const moment = require("moment-timezone");
 
 let consoleName = "BOT";
 
-const CREDIT = "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐";
+const CREDIT = "SIYAM";
 
 // আপনার দেওয়া সব ২৬টা রঙ
 const colors = [

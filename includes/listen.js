@@ -1,5 +1,5 @@
 // ══════════════════════════════════════════════
-// Credit : 乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐
+// Credit : SIYAM
 // ══════════════════════════════════════════════
 module.exports = function ({
   api,
@@ -541,7 +541,7 @@ module.exports = function ({
 
   // ── Credit (বট চালু হলে কনসোলে দেখাবে) ──
   console.log("══════════════════════════════════════════════");
-  console.log(" Credit : 乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐");
+  console.log(" Credit : SIYAM");
   console.log("══════════════════════════════════════════════");
 
   const handleCommand = require(

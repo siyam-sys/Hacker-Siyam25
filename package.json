@@ -1,7 +1,7 @@
 {
   "name": "BD-BOT-TEAM",
   "version": "3.0.0",
-  "description": "MIRAI + GoatBot hybrid Messenger bot - runs Mirai AND GoatBot commands/events side by side. Based on Mirai (乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐).",
+  "description": "MIRAI + GoatBot hybrid Messenger bot - runs Mirai AND GoatBot commands/events side by side. Based on Mirai (SIYAM).",
   "main": "siyam.js",
   "engines": {
     "node": "22.x",
@@ -14,25 +14,23 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/BD-BOT-TEAM-444/MR-JUWEL.git"
+    "url": "https://github.com/siyam-sys/Hacker-Siyam25.git"
   },
   "keywords": [
     "bot",
     "facebook",
-    "juwelproject",
     "messenger",
     "javascript",
-    "JUWEL",
     "mirai",
     "goat",
     "goat mirai mix bot"
   ],
-  "author": "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐",
+  "author": "SIYAM",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/GOAT-MIRAI-MIX/MR-JUWEL/issues"
+    "url": "https://github.com/siyam-sys/Hacker-Siyam25/issues"
   },
-  "homepage": "https://github.com/GOAT-MIRAI-MIX/MR-JUWEL#readme",
+  "homepage": "https://github.com/siyam-sys/Hacker-Siyam25#readme",
   "optionalDependencies": {
     "playwright": "^1.48.0"
   },

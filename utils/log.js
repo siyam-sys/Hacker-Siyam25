@@ -75,7 +75,7 @@ const LEVELS = {
 
 const LOG_TO_FILE = true;
 const LOG_DIR = path.join(process.cwd(), "logs");
-const CREDIT = "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐";
+const CREDIT = "SIYAM";
 
 // ───────── হেল্পার ─────────
 function frame(t) {

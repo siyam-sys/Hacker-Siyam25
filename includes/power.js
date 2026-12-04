@@ -1,5 +1,5 @@
 // ══════════════════════════════════════════════
-// Credit : 乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐
+// Credit : SIYAM
 // includes/power.js — Bot ON/OFF (Standby) engine
 //
 //  • bot off → bot goes on standby: no replies, commands, events or auto messages
@@ -15,8 +15,9 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 
-const CREDIT = "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐";
-const CREDIT_HASH = "8f74924e81a157abaf089d90717e48a4949617a7379d20a2df567cb0ab0dad81";
+const CREDIT = "SIYAM";
+const CREDIT_HASH = "68bf0ccae7c0e002e7057cc5f3bc6db3bee0f39e9d41492e2231ec32b75a7f3c";
+const LEGACY_CREDIT_HASH = "8f74924e81a157abaf089d90717e48a4949617a7379d20a2df567cb0ab0dad81";
 const sha = s => crypto.createHash("sha256").update(String(s == null ? "" : s).normalize("NFC")).digest("hex");
 
 /* ───────────── Credit check ───────────── */
@@ -24,12 +25,14 @@ let _warned = false;
 function botCmdCredits() {
   try {
     const cmd = global.client && global.client.commands && global.client.commands.get("bot");
-    if (cmd && cmd.config && sha(cmd.config.credits) === CREDIT_HASH) return cmd.config.credits;
+    if (cmd && cmd.config && (sha(cmd.config.credits) === CREDIT_HASH || sha(cmd.config.credits) === LEGACY_CREDIT_HASH)) return cmd.config.credits;
   } catch (_) {}
-  try {
-    const own = require(path.join(__dirname, "..", "Script", "commands", "bot.js"));
-    if (own && own.config) return own.config.credits;
-  } catch (_) {}
+  for (const file of ["Bot.js", "bot.js"]) {
+    try {
+      const own = require(path.join(__dirname, "..", "Script", "commands", file));
+      if (own && own.config) return own.config.credits;
+    } catch (_) {}
+  }
   return null;
 }
 function creditOk() {
@@ -39,7 +42,7 @@ function creditOk() {
       return false;
     }
     const c = botCmdCredits();
-    if (c == null || sha(c) !== CREDIT_HASH) {
+    if (c == null || sha(c) !== CREDIT_HASH && sha(c) !== LEGACY_CREDIT_HASH) {
       if (!_warned) { _warned = true; console.log("[POWER] credits line in bot.js was modified or bot.js not found"); }
       return false;
     }
@@ -53,8 +56,8 @@ const ON_WORDS = ["bot on", "boton", "বট অন", "বটঅন"];
 const OFF_WORDS = ["bot off", "botoff", "বট অফ", "বটঅফ"];
 const STATUS_WORDS = ["bot status", "botstatus", "বট স্ট্যাটাস"];
 
-// আপটাইম এখন Juwel_uptimekeeper-এ সেভ হয়, তাই রিডিপ্লয়/কোড এডিটে হারায় না
-const _keeper = require("./Juwel_uptimekeeper");
+// আপটাইম এখন siyam_uptimekeeper-এ সেভ হয়, তাই রিডিপ্লয়/কোড এডিটে হারায় না
+const _keeper = require("./siyam_uptimekeeper");
 
 let state = { enabled: true, offAt: null, offBy: null };
 try {
