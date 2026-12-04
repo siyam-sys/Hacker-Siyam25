@@ -2,7 +2,7 @@ module.exports.config = {
   name: "settings",
   version: "2.0.0",
   hasPermssion: 2,
-  credits: "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐",
+  credits: "𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍",
   description: "Bot settings panel",
   commandCategory: "admin",
   usages: "",
@@ -16,16 +16,12 @@ const totalPath = path.join(__dirname, "cache", "totalChat.json");
 const dataPath = path.join(__dirname, "cache", "data.json");
 const _24hours = 86400000;
 
-// ================== CONFIG ==================
 const TIMEZONE = "Asia/Dhaka";
-const CREDIT = "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐";
 const URLS = {
   profile: (id) => `https://www.facebook.com/${id}`,
   messenger: (id) => `https://m.me/${id}`
 };
-// ============================================
 
-// 𝗔𝗕𝗖𝗗 (Math Sans Bold) font converter
 function bold(text) {
   return String(text).replace(/[A-Za-z0-9]/g, (c) => {
     const code = c.charCodeAt(0);
@@ -36,28 +32,25 @@ function bold(text) {
   });
 }
 
-// Frame builder
 function frame(title, lines) {
-  const body = lines.map((l) => `┃ ${l}`).join("\n");
+  const body = lines.map((l) => (l === "" ? "┃ " : `┃ ${l}`)).join("\n");
   return (
-    `╔═══════════════════╗\n` +
-    `   ✦ ${bold(title)} ✦\n` +
-    `╚═══════════════════╝\n` +
+    `» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑\n` +
+    `───────────────\n` +
+    `✦ ${bold(title)} ✦\n` +
     `${body}\n` +
-    `╔═══════════════════╗\n` +
-    `   ${CREDIT}\n` +
-    `╚═══════════════════╝`
+    `───────────────\n` +
+    `» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`
   );
 }
 
-// config.json এর ADMINBOT লিস্ট থেকে চেক করে (কোডে কোনো UID নেই)
 function isOwner(id) {
   const admins = (global.config && global.config.ADMINBOT) || [];
   return admins.map(String).includes(String(id));
 }
 
 function getPing(start) {
-  return `📌 ${bold("Ping")}: ${Date.now() - start}ms`;
+  return `📌 ${bold("Ping")}: ${bold(`${Date.now() - start}ms`)}`;
 }
 
 module.exports.onLoad = function () {
@@ -132,7 +125,6 @@ module.exports.handleReply = async function ({ event, Users, Threads, api, handl
   };
 
   switch (choice) {
-    // ---------- 1: Reboot ----------
     case "1": {
       return api.sendMessage(
         frame("REBOOT", [`✅ ${bold("Restarted successfully")}`]),
@@ -141,7 +133,6 @@ module.exports.handleReply = async function ({ event, Users, Threads, api, handl
       );
     }
 
-    // ---------- 2: Reload config ----------
     case "2": {
       delete require.cache[require.resolve(global.client.configPath)];
       global.config = require(global.client.configPath);
@@ -152,22 +143,19 @@ module.exports.handleReply = async function ({ event, Users, Threads, api, handl
       );
     }
 
-    // ---------- 3: Update box data ----------
     case "3": {
       const inbox = await api.getThreadList(100, null, ["INBOX"]);
       const list = [...inbox].filter((g) => g.isSubscribed && g.isGroup);
       for (const groupInfo of list) {
         const threadInfo = await api.getThreadInfo(groupInfo.threadID);
         await Threads.setData(groupInfo.threadID, { threadInfo });
-        console.log(`Updated box data ID: ${groupInfo.threadID}`);
       }
       return api.sendMessage(
-        frame("BOX DATA", [`✅ ${bold("Updated")} ${list.length} ${bold("boxes")}`]),
+        frame("BOX DATA", [`✅ ${bold("Updated")} ${bold(list.length)} ${bold("boxes")}`]),
         threadID
       );
     }
 
-    // ---------- 4: Update user data ----------
     case "4": {
       const inbox = await api.getThreadList(100, null, ["INBOX"]);
       const list = [...inbox].filter((g) => g.isSubscribed && g.isGroup);
@@ -185,12 +173,11 @@ module.exports.handleReply = async function ({ event, Users, Threads, api, handl
         }
       }
       return api.sendMessage(
-        frame("USER DATA", [`✅ ${bold("Updated")} ${count} ${bold("users")}`]),
+        frame("USER DATA", [`✅ ${bold("Updated")} ${bold(count)} ${bold("users")}`]),
         threadID
       );
     }
 
-    // ---------- 5: Logout ----------
     case "5": {
       api.sendMessage(
         frame("LOGOUT", [`🚪 ${bold("Logging out of Facebook...")}`]),
@@ -200,7 +187,6 @@ module.exports.handleReply = async function ({ event, Users, Threads, api, handl
       return api.logout();
     }
 
-    // ---------- 6: Admin only mode ----------
     case "6": {
       const database = JSON.parse(fs.readFileSync(dataPath));
       const { adminbox } = database;
@@ -216,7 +202,6 @@ module.exports.handleReply = async function ({ event, Users, Threads, api, handl
       return api.sendMessage(frame("ADMIN MODE", [text]), threadID, messageID);
     }
 
-    // ---------- 7: Block new members ----------
     case "7": {
       if (!(await needBotAdmin()))
         return api.sendMessage(
@@ -239,7 +224,6 @@ module.exports.handleReply = async function ({ event, Users, Threads, api, handl
       );
     }
 
-    // ---------- 8: Anti-robbery (guard) ----------
     case "8": {
       if (!(await needBotAdmin()))
         return api.sendMessage(
@@ -260,7 +244,6 @@ module.exports.handleReply = async function ({ event, Users, Threads, api, handl
       );
     }
 
-    // ---------- 9: Antiout ----------
     case "9": {
       const data = (await Threads.getData(threadID)).data || {};
       data.antiout = !data.antiout;
@@ -274,7 +257,6 @@ module.exports.handleReply = async function ({ event, Users, Threads, api, handl
       );
     }
 
-    // ---------- 10: Kick Facebook users ----------
     case "10": {
       const { userInfo, adminIDs } = await api.getThreadInfo(threadID);
       const targets = userInfo.filter((u) => u.gender == undefined).map((u) => u.id);
@@ -287,7 +269,7 @@ module.exports.handleReply = async function ({ event, Users, Threads, api, handl
         );
 
       await api.sendMessage(
-        frame("FILTER", [`🔎 ${bold("Found")} ${targets.length} ${bold("'Facebook users'")}`]),
+        frame("FILTER", [`🔎 ${bold("Found")} ${bold(targets.length)} ${bold("'Facebook users'")}`]),
         threadID
       );
       if (!botIsAdmin)
@@ -306,12 +288,11 @@ module.exports.handleReply = async function ({ event, Users, Threads, api, handl
           fail++;
         }
       }
-      const lines = [`✅ ${bold("Removed")}: ${success}`];
-      if (fail) lines.push(`❌ ${bold("Failed")}: ${fail}`);
+      const lines = [`✅ ${bold("Removed")}: ${bold(success)}`];
+      if (fail) lines.push(`❌ ${bold("Failed")}: ${bold(fail)}`);
       return api.sendMessage(frame("FILTER RESULT", lines), threadID);
     }
 
-    // ---------- 11: Bot info ----------
     case "11": {
       const moment = require("moment-timezone");
       const start = Date.now();
@@ -327,24 +308,23 @@ module.exports.handleReply = async function ({ event, Users, Threads, api, handl
 
       return api.sendMessage(
         frame("BOT INFO", [
-          `⏰ ${bold("Time")}: ${now.format("HH:mm:ss — DD/MM/YYYY")}`,
-          `🤖 ${bold("Bot")}: ${global.config.BOTNAME}`,
-          `⏱ ${bold("Uptime")}: ${h}h ${m}m ${s}s`,
-          `━━━━━━━━━━━━━━`,
-          `👨‍👩‍👧‍👦 ${bold("Groups")}: ${global.data.allThreadID.length}`,
-          `👥 ${bold("Users")}: ${global.data.allUserID.length}`,
-          `👤 ${bold("Admins")}: ${global.config.ADMINBOT.length}`,
-          `📝 ${bold("Commands")}: ${commands.size}`,
-          `━━━━━━━━━━━━━━`,
-          `🌟 ${bold("System Prefix")}: ${global.config.PREFIX}`,
-          `🥀 ${bold("Box Prefix")}: ${prefix}`,
+          `⏰ ${bold("Time")}: ${bold(now.format("HH:mm:ss — DD/MM/YYYY"))}`,
+          `🤖 ${bold("Bot")}: ${bold(global.config.BOTNAME)}`,
+          `⏱ ${bold("Uptime")}: ${bold(`${h}h ${m}m ${s}s`)}`,
+          `┃`,
+          `👨‍👩‍👧‍👦 ${bold("Groups")}: ${bold(global.data.allThreadID.length)}`,
+          `👥 ${bold("Users")}: ${bold(global.data.allUserID.length)}`,
+          `👤 ${bold("Admins")}: ${bold(global.config.ADMINBOT.length)}`,
+          `📝 ${bold("Commands")}: ${bold(commands.size)}`,
+          `┃`,
+          `🌟 ${bold("System Prefix")}: ${bold(global.config.PREFIX)}`,
+          `🥀 ${bold("Box Prefix")}: ${bold(prefix)}`,
           getPing(start)
         ]),
         threadID
       );
     }
 
-    // ---------- 12: Box info ----------
     case "12": {
       const moment = require("moment-timezone");
       const request = require("request");
@@ -389,20 +369,20 @@ module.exports.handleReply = async function ({ event, Users, Threads, api, handl
       }
 
       const body = frame("BOX INFO", [
-        `📛 ${bold("Name")}: ${threadInfo.threadName}`,
-        `🆔 ${bold("ID")}: ${threadInfo.threadID}`,
-        `🔗 ${bold("Link")}: https://m.me/${threadInfo.threadID}`,
-        `✅ ${bold("Approval")}: ${approval}`,
+        `📛 ${bold("Name")}: ${bold(threadInfo.threadName)}`,
+        `🆔 ${bold("ID")}: ${bold(threadInfo.threadID)}`,
+        `🔗 ${bold("Link")}: ${bold(`https://m.me/${threadInfo.threadID}`)}`,
+        `✅ ${bold("Approval")}: ${bold(approval)}`,
         `😀 ${bold("Emoji")}: ${threadInfo.emoji || "—"}`,
-        `━━━━━━━━━━━━━━`,
-        `👥 ${bold("Members")}: ${threadMem}`,
-        `👨 ${bold("Male")}: ${nam}   👩 ${bold("Female")}: ${nu}`,
-        `🕵️ ${bold("Admins")}: ${qtv}`,
-        `💬 ${bold("Messages")}: ${sl}`,
-        `📈 ${bold("Activity")}: ${mdtt}`,
-        `🌟 ${bold("Yesterday")}: ${hqua}`,
-        `🌟 ${bold("Today")}: ${hnay}`,
-        `🕒 ${timeNow}`
+        `┃`,
+        `👥 ${bold("Members")}: ${bold(threadMem)}`,
+        `👨 ${bold("Male")}: ${bold(nam)}   👩 ${bold("Female")}: ${bold(nu)}`,
+        `🕵️ ${bold("Admins")}: ${bold(qtv)}`,
+        `💬 ${bold("Messages")}: ${bold(sl)}`,
+        `📈 ${bold("Activity")}: ${bold(mdtt)}`,
+        `🌟 ${bold("Yesterday")}: ${bold(hqua)}`,
+        `🌟 ${bold("Today")}: ${bold(hnay)}`,
+        `🕒 ${bold("Time")}: ${bold(timeNow)}`
       ]);
 
       const imgPath = path.join(__dirname, "cache", "box.png");
@@ -419,15 +399,14 @@ module.exports.handleReply = async function ({ event, Users, Threads, api, handl
         );
     }
 
-    // ---------- 13: Group admins ----------
     case "13": {
       const threadInfo = await api.getThreadInfo(threadID);
       const lines = [];
       let i = 1;
       for (const ad of threadInfo.adminIDs) {
         const info = await api.getUserInfo(ad.id);
-        lines.push(`${i++}. ${info[ad.id].name}`);
-        lines.push(`   🔗 ${URLS.profile(ad.id)}`);
+        lines.push(`${bold(`${i++}.`)} ${bold(info[ad.id].name)}`);
+        lines.push(`   🔗 ${bold(URLS.profile(ad.id))}`);
       }
       return api.sendMessage(
         frame(`GROUP ADMINS (${threadInfo.adminIDs.length})`, lines),
@@ -436,30 +415,28 @@ module.exports.handleReply = async function ({ event, Users, Threads, api, handl
       );
     }
 
-    // ---------- 14: Bot admins ----------
     case "14": {
       const listAdmin = global.config.ADMINBOT || [];
       const lines = [];
       for (const id of listAdmin) {
         if (!parseInt(id)) continue;
         const name = (await Users.getData(id)).name;
-        lines.push(`👑 ${name}`);
-        lines.push(`   🔗 ${URLS.profile(id)}`);
-        lines.push(`   💬 ${URLS.messenger(id)}`);
+        lines.push(`👑 ${bold(name)}`);
+        lines.push(`   🔗 ${bold(URLS.profile(id))}`);
+        lines.push(`   💬 ${bold(URLS.messenger(id))}`);
       }
       return api.sendMessage(frame("BOT ADMINS", lines), threadID, messageID);
     }
 
-    // ---------- 15: Group list ----------
     case "15": {
       const inbox = await api.getThreadList(300, null, ["INBOX"]);
       const list = [...inbox].filter((g) => g.isSubscribed && g.isGroup);
       const lines = [];
       let i = 0;
       for (const g of list) {
-        lines.push(`${++i}. ${g.name}`);
-        lines.push(`   🆔 ${g.threadID}`);
-        lines.push(`   🔗 https://m.me/${g.threadID}`);
+        lines.push(`${bold(`${++i}.`)} ${bold(g.name)}`);
+        lines.push(`   🆔 ${bold(g.threadID)}`);
+        lines.push(`   🔗 ${bold(`https://m.me/${g.threadID}`)}`);
       }
       return api.sendMessage(frame(`GROUP LIST (${list.length})`, lines), threadID);
     }
