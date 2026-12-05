@@ -1,8 +1,8 @@
 module.exports.config = {
   name: "rip",
   version: "1.0.3",
-  hasPermssion: 0, // 0 = সবাই চালাতে পারবে
-  credits: "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐",
+  hasPermssion: 0,
+  credits: "𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍",
   description: "scooby doo template memes",
   commandCategory: "Picture",
   usages: "[@mention]",
@@ -14,45 +14,47 @@ module.exports.config = {
   }
 };
 
+function toBold(str) {
+  return String(str ?? "").replace(/[A-Za-z0-9]/g, (ch) => {
+    const code = ch.charCodeAt(0);
+    if (code >= 65 && code <= 90) return String.fromCodePoint(0x1d400 + (code - 65));
+    if (code >= 97 && code <= 122) return String.fromCodePoint(0x1d41a + (code - 97));
+    if (code >= 48 && code <= 57) return String.fromCodePoint(0x1d7ce + (code - 48));
+    return ch;
+  });
+}
+
 module.exports.run = async ({ event, api }) => {
   const fs = global.nodemodule["fs-extra"];
   const axios = global.nodemodule["axios"];
   const canvas = global.nodemodule["canvas"];
 
-  // ===== টেমপ্লেট লিস্ট: প্রতিবার এলোমেলোভাবে একটা বাছাই হবে =====
-  // ref = টেমপ্লেট ছবির মাপ, avatar = গোল লোগোর বাম-উপরের কোণ (x, y) আর ব্যাস (size)
   const TEMPLATES = [
     {
       url: "https://i.imgur.com/MjSL6yI.jpeg",
-      // স্কালের ছবির গোল ফ্রেমের ভেতরে (লাল রিংয়ের ভেতরের কালো অংশ)
       ref: { w: 1083, h: 1452 },
       avatar: { x: 78, y: 1010, size: 300 }
     }
   ];
-  // =====================================================================
 
   const tpl = TEMPLATES[Math.floor(Math.random() * TEMPLATES.length)];
-
   const cacheDir = __dirname + "/cache";
   const outputPath = cacheDir + "/rip_" + Date.now() + ".jpg";
 
   try {
     fs.ensureDirSync(cacheDir);
 
-    // মেনশন > রিপ্লাই করা মেসেজের ইউজার > নিজে
     const targetUserId =
       Object.keys(event.mentions || {})[0] ||
       (event.type === "message_reply" && event.messageReply && event.messageReply.senderID) ||
       event.senderID;
 
-    // টেমপ্লেট ছবি
     const templateRes = await axios.get(tpl.url, {
       responseType: "arraybuffer",
       headers: { "User-Agent": "Mozilla/5.0" }
     });
     const templateImage = await canvas.loadImage(Buffer.from(templateRes.data));
 
-    // প্রোফাইল ছবি
     let picData;
     try {
       const picRes = await axios.get(
@@ -61,7 +63,6 @@ module.exports.run = async ({ event, api }) => {
       );
       picData = picRes.data;
     } catch (e) {
-      // ব্যাকআপ: বটের নিজস্ব getUserInfo থেকে ছবি
       const info = await new Promise((resolve, reject) =>
         api.getUserInfo(targetUserId, (err, res) => (err ? reject(err) : resolve(res)))
       );
@@ -69,13 +70,12 @@ module.exports.run = async ({ event, api }) => {
       const r2 = await axios.get(thumb, { responseType: "arraybuffer" });
       picData = r2.data;
     }
-    const avatar = await canvas.loadImage(Buffer.from(picData));
 
+    const avatar = await canvas.loadImage(Buffer.from(picData));
     const cv = canvas.createCanvas(templateImage.width, templateImage.height);
     const ctx = cv.getContext("2d");
     ctx.drawImage(templateImage, 0, 0);
 
-    // টেমপ্লেটের আসল মাপ অনুযায়ী স্কেল
     const k = templateImage.width / tpl.ref.w;
     const ax = tpl.avatar.x * k;
     const ay = tpl.avatar.y * (templateImage.height / tpl.ref.h);
@@ -93,17 +93,37 @@ module.exports.run = async ({ event, api }) => {
 
     return api.sendMessage(
       {
-        body: "তুই একটা বদল\nমাথায় গোবর-গু ছাড়া কিছু নাই🤣😹",
+        body:
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» তুই একটা বদল
+মাথায় গোবর-গু ছাড়া কিছু নাই🤣😹
+» 🆔 𝐔𝐈𝐃: ${toBold(targetUserId)}
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
         attachment: fs.createReadStream(outputPath)
       },
       event.threadID,
       () => {
-        try { fs.unlinkSync(outputPath); } catch (e) {}
+        try {
+          fs.unlinkSync(outputPath);
+        } catch (e) {}
       },
       event.messageID
     );
   } catch (error) {
-    try { fs.unlinkSync(outputPath); } catch (e) {}
-    return api.sendMessage("Error: " + error.message, event.threadID, event.messageID);
+    try {
+      fs.unlinkSync(outputPath);
+    } catch (e) {}
+    return api.sendMessage(
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» ❌ ${toBold("Error")}: ${toBold(error.message)}
+» 🔁 আবার চেষ্টা করুন
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
+      event.threadID,
+      event.messageID
+    );
   }
 };
