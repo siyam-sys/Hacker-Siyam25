@@ -2,64 +2,57 @@ const axios = require("axios");
 const fs = require("fs-extra");
 const path = require("path");
 
-module.exports.config = {
-  name: "pet",
-  version: "1.0.0",
-  hasPermssion: 0,
-  credits: "nexo | Converted by MR JUWEL",
-  description: "Pet a tagged user with image/video",
-  commandCategory: "fun",
-  usages: "pet @mention",
-  cooldowns: 5
-};
+module.exports = {
+  config: {
+    name: "pet",
+    version: "1.1",
+    author: "𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍",
+    countDown: 5,
+    role: 0,
+    shortDescription: "Pet a user",
+    longDescription: "Generates a pet GIF for a tagged user with real profile picture",
+    category: "fun",
+    guide: "{p}pet @user"
+  },
 
-module.exports.run = async function ({ api, event, Users }) {
-  try {
-    // ✅ mention check
-    if (!event.mentions || Object.keys(event.mentions).length === 0) {
-      return api.sendMessage(
-        "❌ একজন ইউজারকে mention করুন\n\nউদাহরণ: pet @user",
-        event.threadID,
-        event.messageID
+  onStart: async function ({ message, event, usersData }) {
+    const mentions = Object.keys(event.mentions || {});
+    let userid = mentions.length > 0 ? mentions[0] : event.messageReply ? event.messageReply.senderID : null;
+
+    if (!userid) {
+      return message.reply(
+        "» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑\n───────────────\n» ⚠️ 𝗨𝗦𝗔𝗚𝗘\n» 📌 অনুগ্রহ করে যাকে পেট করতে চান\n» 👤 তাকে মেনশন করুন অথবা মেসেজে রিপ্লাই দিন!\n───────────────\n» 🧚‍♀️𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧"
       );
     }
 
-    const userID = Object.keys(event.mentions)[0];
-    const userName = await Users.getNameUser(userID);
+    try {
+      
+      const avatarUrl = `https://graph.facebook.com/${userid}/picture?width=512&height=512&access_token=6628568379%7Cc1e620fa708a1d5696fb991c1bde5662`;
 
-    // ✅ cache folder
-    const cachePath = path.join(__dirname, "cache");
-    if (!fs.existsSync(cachePath)) fs.mkdirSync(cachePath);
+      // 2️⃣ Generate Petpet GIF with Real Profile Picture
+      const petApiUrl = `https://api.popcat.xyz/pet?image=${encodeURIComponent(avatarUrl)}`;
 
-    const apiUrl = `https://betadash-api-swordslush-production.up.railway.app/pet?userid=${userID}`;
+      const res = await axios.get(petApiUrl, { responseType: "arraybuffer" });
 
-    const res = await axios.get(apiUrl, { responseType: "arraybuffer" });
-    const contentType = res.headers["content-type"];
+      const cacheDir = path.join(__dirname, "cache");
+      await fs.ensureDir(cacheDir);
 
-    let ext = "jpg";
-    if (contentType.includes("gif")) ext = "gif";
-    else if (contentType.includes("mp4")) ext = "mp4";
+      const filePath = path.join(cacheDir, `pet_${userid}_${Date.now()}.gif`);
+      await fs.writeFile(filePath, Buffer.from(res.data));
 
-    const filePath = path.join(cachePath, `pet_${userID}.${ext}`);
-    fs.writeFileSync(filePath, res.data);
+      const name = await usersData.getName(userid);
 
-    // ✅ send message
-    api.sendMessage(
-      {
-        body: `🐾 𝒀𝒐𝒖 𝒑𝒆𝒕𝒕𝒆𝒅 ${userName} 💖`,
+      await message.reply({
+        body: `» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑\n───────────────\n» 🐾 𝗣𝗘𝗧 𝗣𝗘𝗧\n» 🐱 ${name}-কে কিউট একটা আদর দেওয়া হলো!\n───────────────\n» 🧚‍♀️𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
         attachment: fs.createReadStream(filePath)
-      },
-      event.threadID,
-      () => fs.unlinkSync(filePath),
-      event.messageID
-    );
+      });
 
-  } catch (err) {
-    console.error("❌ Pet command error:", err);
-    api.sendMessage(
-      "⚠️ Pet image/video generate করতে সমস্যা হয়েছে!",
-      event.threadID,
-      event.messageID
-    );
+      await fs.remove(filePath);
+    } catch (err) {
+      console.error("❌ Pet command error:", err);
+      return message.reply(
+        "» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑\n───────────────\n» ⚠️ 𝗘𝗥𝗥𝗢𝗥\n» ❌ পেট পিকচার তৈরি করতে সমস্যা হয়েছে!\n───────────────\n» 🧚‍♀️𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧"
+      );
+    }
   }
 };
