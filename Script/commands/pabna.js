@@ -2,11 +2,11 @@ module.exports.config = {
   name: "pabna",
   version: "1.2.0",
   hasPermssion: 0,
-  credits: "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐",
+  credits: "𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍",
   description: "pabna template memes",
   commandCategory: "Picture",
   usages: "[@mention / reply]",
-  cooldowns: 0, // কুলডাউন নিচে কোডে নিজে হ্যান্ডেল করা হয়েছে (এডমিন আনলিমিটেড)
+  cooldowns: 0,
   dependencies: {
     "fs-extra": "",
     "axios": "",
@@ -14,10 +14,8 @@ module.exports.config = {
   }
 };
 
-// ===== সেটিংস =====
-const COOLDOWN_MS = 60 * 1000; // ১ জন ইউজার ১ মিনিটে ১ বার
-const BOSS_NOTICE = "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐ বসকে পাবনা পাঠানো জাবে না রে পাগলা";
-// প্রতিবার র‍্যান্ডমভাবে একটা ক্যাপশন যাবে
+const COOLDOWN_MS = 60 * 1000;
+
 const CAPTIONS = [
   "🤣😂 তুই তো পুরাই লেভেল-১০০ পাগল!\nতোর নামে পাবনার পাগলা গারদে লাইফটাইম মেম্বারশিপ কার্ড রেডি! 🏥🪪\nগেট খুলে পালাইছস নাকি, নাকি গার্ড ঘুমাইতেছিল? 🏃💨🤪",
   "😂🤦‍♂️ ভাই, তোর কথা শুনে আমার মাথার তার ছিঁড়ে গেছে! ⚡🤯\nআয়, নিজে হাতে তোকে পাবনার পাগলা গারদে ছেড়ে আসি,\nওরা তোর জন্য ব্যান্ড বাজায়া অপেক্ষা করতেছে! 🎺🥁👉",
@@ -30,29 +28,27 @@ const CAPTIONS = [
   "🤣😎 তুই নিজেরে ভাবিস হিরো, কিন্তু কাজকর্ম পুরাই কমেডি সার্কাস! 🎪🤡\nপাবনার পাগলা গারদে তোর জন্য স্পেশাল শো রাখা আছে,\nআজই চল, টিকিট ফ্রি! 🎟️👉🤣",
   "😂💀 তোর পাগলামির লেভেল দেখে ডাক্তারও নিজের চিকিৎসা করাইতে গেছে! 👨‍⚕️🤯\nতুই আগে পাবনার পাগলা গারদে যা,\nতারপর দেখা যাবে কে কারে সামলায়! 🏥😜🤣"
 ];
+
 const TEMPLATE_URL = "https://i.imgur.com/u8VT5Ng.jpeg";
-
-// টেমপ্লেটের রেফারেন্স মাপ (১৫৩৬×১০২৪); অন্য মাপ হলে নিজে স্কেল হবে
 const REF = { w: 1536, h: 1024 };
-// বাম গোল = কমান্ড দেওয়া ইউজার (যে আঙুল দেখাচ্ছে)
 const AVATAR_SENDER = { cx: 222, cy: 290, size: 192 };
-// ডান গোল = টার্গেট (মেনশন / রিপ্লাই / নিজে)
 const AVATAR_TARGET = { cx: 574, cy: 316, size: 172 };
-// ==================
 
-const lastUsed = new Map(); // senderID -> শেষ ব্যবহারের সময়
+const lastUsed = new Map();
 
-// ===== মালিকের সুরক্ষা =====
-// UID সরাসরি লেখা নাই, এনকোড করা আছে (এডিট/চেঞ্জ করা কঠিন)
-const _K = [173,91,42,209,66,17,134,250,3,148,77,190,29,111];
-const _D = [155,106,31,232,118,37,182,202,52,173,120,135,47,95];
-const OWNER_ID = Object.freeze({
-  get v() {
-    return _D.map((n, i) => String.fromCharCode(n ^ _K[i])).join("");
-  }
-});
-function isOwner(id) {
-  return String(id) === OWNER_ID.v;
+function toBold(str) {
+  return String(str ?? "").replace(/[A-Za-z0-9]/g, (ch) => {
+    const code = ch.charCodeAt(0);
+    if (code >= 65 && code <= 90) return String.fromCodePoint(0x1d400 + (code - 65));
+    if (code >= 97 && code <= 122) return String.fromCodePoint(0x1d41a + (code - 97));
+    if (code >= 48 && code <= 57) return String.fromCodePoint(0x1d7ce + (code - 48));
+    return ch;
+  });
+}
+
+function isBotAdmin(uid) {
+  const admins = (global.config && global.config.ADMINBOT) || [];
+  return admins.map(String).includes(String(uid));
 }
 
 module.exports.run = async ({ event, api, Users }) => {
@@ -62,32 +58,26 @@ module.exports.run = async ({ event, api, Users }) => {
 
   const { threadID, messageID } = event;
   const senderID = String(event.senderID);
-  const senderIsOwner = isOwner(senderID);
+  const senderIsAdmin = isBotAdmin(senderID);
 
-  // টার্গেট: মেনশন > রিপ্লাই করা মেসেজের ইউজার > নিজে
   const targetUserId = String(
     Object.keys(event.mentions || {})[0] ||
       (event.type === "message_reply" && event.messageReply && event.messageReply.senderID) ||
       event.senderID
   );
 
-  // ১) মালিককে পাঠানো যাবে না (মেনশন বা রিপ্লাই যেভাবেই হোক)
-  const allTargets = [
-    ...Object.keys(event.mentions || {}),
-    event.type === "message_reply" && event.messageReply && event.messageReply.senderID
-  ].filter(Boolean);
-  if (allTargets.some(isOwner) || isOwner(targetUserId)) {
-    return api.sendMessage(BOSS_NOTICE, threadID, messageID);
-  }
-
-  // ২) কুলডাউন (মালিক আনলিমিটেড)
-  if (!senderIsOwner) {
+  if (!senderIsAdmin) {
     const now = Date.now();
     const last = lastUsed.get(senderID) || 0;
     const wait = COOLDOWN_MS - (now - last);
     if (wait > 0) {
+      const secLeft = Math.ceil(wait / 1000);
       return api.sendMessage(
-        `⏳ ${Math.ceil(wait / 1000)} সেকেন্ড পরে আবার চেষ্টা কর।`,
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» ⏳ ${toBold(secLeft)} সেকেন্ড পরে আবার চেষ্টা করুন
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
         threadID,
         messageID
       );
@@ -98,7 +88,6 @@ module.exports.run = async ({ event, api, Users }) => {
   const cacheDir = __dirname + "/cache";
   const outputPath = cacheDir + "/pabna_" + Date.now() + ".jpg";
 
-  // প্রোফাইল ছবি আনার ফাংশন
   async function getAvatar(uid) {
     let picData;
     try {
@@ -108,7 +97,6 @@ module.exports.run = async ({ event, api, Users }) => {
       );
       picData = picRes.data;
     } catch (e) {
-      // ব্যাকআপ: বটের নিজস্ব getUserInfo থেকে ছবি
       const info = await new Promise((resolve, reject) =>
         api.getUserInfo(uid, (err, res) => (err ? reject(err) : resolve(res)))
       );
@@ -122,7 +110,6 @@ module.exports.run = async ({ event, api, Users }) => {
   try {
     fs.ensureDirSync(cacheDir);
 
-    // টেমপ্লেট ছবি
     const templateRes = await axios.get(TEMPLATE_URL, {
       responseType: "arraybuffer",
       headers: { "User-Agent": "Mozilla/5.0" }
@@ -137,7 +124,6 @@ module.exports.run = async ({ event, api, Users }) => {
     const ctx = cv.getContext("2d");
     ctx.drawImage(templateImage, 0, 0);
 
-    // টেমপ্লেটের আসল মাপ অনুযায়ী স্কেল
     const kx = templateImage.width / REF.w;
     const ky = templateImage.height / REF.h;
 
@@ -159,7 +145,6 @@ module.exports.run = async ({ event, api, Users }) => {
 
     fs.writeFileSync(outputPath, cv.toBuffer("image/jpeg"));
 
-    // টার্গেটের নাম (মেনশনের জন্য)
     let name = "";
     try {
       name = await Users.getNameUser(targetUserId);
@@ -174,22 +159,44 @@ module.exports.run = async ({ event, api, Users }) => {
     }
     if (!name) name = "বন্ধু";
 
-    // আগে ইউজারের মেনশন, তারপর ফানি ক্যাপশন
+    const chosenCaption = CAPTIONS[Math.floor(Math.random() * CAPTIONS.length)];
+    const formattedCaption = chosenCaption.split("\n").map((line) => `» ${line}`).join("\n");
+
     return api.sendMessage(
       {
-        body: `${name}\n\n${CAPTIONS[Math.floor(Math.random() * CAPTIONS.length)]}`,
+        body:
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» 👤 ${toBold(name)}
+${formattedCaption}
+» 🆔 ${toBold("UID")}: ${toBold(targetUserId)}
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
         mentions: [{ tag: name, id: targetUserId }],
         attachment: fs.createReadStream(outputPath)
       },
       threadID,
       () => {
-        try { fs.unlinkSync(outputPath); } catch (e) {}
+        try {
+          fs.unlinkSync(outputPath);
+        } catch (e) {}
       },
       messageID
     );
   } catch (error) {
-    try { fs.unlinkSync(outputPath); } catch (e) {}
-    lastUsed.delete(senderID); // ফেল হলে কুলডাউন ফেরত
-    return api.sendMessage("Error: " + error.message, threadID, messageID);
+    try {
+      fs.unlinkSync(outputPath);
+    } catch (e) {}
+    lastUsed.delete(senderID);
+    return api.sendMessage(
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» ❌ ${toBold("Error")}: ${toBold(error.message)}
+» 🔁 আবার চেষ্টা করুন
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
+      threadID,
+      messageID
+    );
   }
 };
