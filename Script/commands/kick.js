@@ -1,126 +1,68 @@
-module.exports.config = {
-	name: "kick",
-	version: "1.7.0",
-	hasPermssion: 1,
-	credits: "MR JUWEL",
-	description: "Ultra fast multi kick system (admins allowed)",
-	commandCategory: "System",
-	usages: "[tag/reply]",
-	cooldowns: 2,
-};
+module.exports = {
+	config: {
+		name: "kick", 
+		version: "1.7", 
+		author: "𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍",
+		countDown: 5, 
+		role: 1, 
+		description: {
+			en: "Group member kick command." 
+		},
+		category: "Group Management", 
+		guide: {
+			en: "Usage:\n1. Mention target: {pn} @name\n2. Reply to message: {pn}" 
+		}
+	},
 
-module.exports.run = async function ({ api, event }) {
-	try {
-		const threadID = event.threadID;
-		const botID = String(api.getCurrentUserID());
+	langs: {
+		en: {
+			needAdmin: "আমাকে আগে গ্রুপের এডমিন বানান, নাহলে আমি কাউকে বের করতে পারবো না! ⚠️",
+			noTarget: "যাকে বের করবেন তাকে মেনশন দিন অথবা তার মেসেজে রিপ্লাই দিন। 🧐",
+			adminKick: "🛡️সিয়াম বস📂, 💁গ্রুপ এডমিন 🤔তোমার 🥵ধ*ন চু*সা 🦵কামলা হিসাবে রাইখা দাও😂! ❌",
+			error: "🫶সিয়াম বস বের করতে সমস্যা হচ্ছে😔। হয়তো আমার পারমিশন নেই🤧 বা ইউজারটি গ্রুপে নেই। ⚠️"
+		}
+	},
 
-		// গ্রুপের তথ্য আনা
-		const info = await api.getThreadInfo(threadID);
+	onStart: async function ({ message, event, api, getLang }) {
+		const { threadID, messageReply, mentions } = event;
 
-		// adminIDs normalize
-		const adminIDs = (info.adminIDs || []).map(a => {
-			if (a && typeof a === 'object') {
-				return String(a.id || a.userID || a.uid || a);
+		try {
+			const threadInfo = await api.getThreadInfo(threadID);
+			
+			const adminIDs = threadInfo.adminIDs.map(item => item.id);
+			
+			const botID = api.getCurrentUserID();
+
+			if (!adminIDs.includes(botID)) {
+				return message.reply(getLang("needAdmin"));
 			}
-			return String(a);
-		});
 
-		// গ্রুপ ক্রিয়েটর (owner) — এদের কিক করা যাবে না
-		const ownerID = String(info.threadCreatorID || info.creatorID || "");
+			const kickUser = async (uid) => {
+				if (adminIDs.includes(uid)) {
+					return message.reply(getLang("adminKick"));
+				}
+				try {
+					await api.removeUserFromGroup(uid, threadID);
+				} catch (e) {
+					return message.reply(getLang("error"));
+				}
+			};
 
-		// বট নিজে এডমিন কিনা চেক
-		if (!adminIDs.includes(botID)) {
-			return api.sendMessage(
-				"❌ আমি এই গ্রুপের এডমিন না!\nআগে আমাকে এডমিন বানান, তারপর কিক করতে পারবো।",
-				threadID,
-				event.messageID
-			);
-		}
-
-		let targetIDs = [];
-
-		if (event.type === "message_reply") {
-			targetIDs.push(event.messageReply.senderID);
-		}
-
-		if (event.mentions) {
-			targetIDs = targetIDs.concat(Object.keys(event.mentions));
-		}
-
-		targetIDs = [...new Set(targetIDs.map(String))];
-
-		if (targetIDs.length === 0)
-			return api.sendMessage("⚠️ Reply or tag someone!", threadID, event.messageID);
-
-		// শুধু বট নিজে এবং গ্রুপ ক্রিয়েটরকে বাদ দেওয়া (এডমিনদের এখন কিক করা যাবে)
-		const skipped = [];
-		const validIDs = targetIDs.filter(id => {
-			if (id === botID) {
-				skipped.push({ id, reason: "bot" });
-				return false;
+			if (event.type === "message_reply") {
+				return await kickUser(messageReply.senderID);
 			}
-			if (ownerID && id === ownerID) {
-				skipped.push({ id, reason: "owner" });
-				return false;
+
+			const uids = Object.keys(mentions);
+			if (uids.length > 0) {
+				for (const uid of uids) {
+					await kickUser(uid);
+				}
+			} else {
+				return message.reply(getLang("noTarget"));
 			}
-			return true;
-		});
-
-		if (validIDs.length === 0)
-			return api.sendMessage(
-				"⚠️ বট নিজেকে বা গ্রুপ ক্রিয়েটরকে কিক করা যাবে না!",
-				threadID,
-				event.messageID
-			);
-
-		// কতজন এডমিন কিক করতে যাচ্ছি
-		const adminTargets = validIDs.filter(id => adminIDs.includes(id));
-
-		await api.sendMessage(
-			`⚡ KICK STARTED\n👥 Total: ${validIDs.length}\n` +
-			`🛡️ Admin targets: ${adminTargets.length}\n🚀 Fast mode ON`,
-			threadID
-		);
-
-		let kicked = 0;
-		let failed = 0;
-		const failedList = [];
-
-		await Promise.all(
-			validIDs.map(id =>
-				new Promise(resolve => {
-					api.removeUserFromGroup(id, threadID, (err) => {
-						if (err) {
-							failed++;
-							failedList.push(id);
-						} else {
-							kicked++;
-						}
-						resolve();
-					});
-				})
-			)
-		);
-
-		let resultMsg =
-			`╭──── FAST RESULT ────╮\n` +
-			`│ 👥 Total: ${validIDs.length}\n` +
-			`│ ✅ Kicked: ${kicked}\n` +
-			`│ ❌ Failed: ${failed}\n` +
-			`│ ⏭️ Skipped: ${skipped.length}\n` +
-			`│ ⚡ Mode: Ultra Fast\n` +
-			`╰────────────────────╯`;
-
-		if (failed > 0) {
-			resultMsg +=
-				`\n\n⚠️ ${failed} জনকে কিক দেওয়া যায়নি।\n` +
-				`সম্ভাব্য কারণ: এডমিনকে কিক দিতে হলে বটকে গ্রুপ ক্রিয়েটর হতে হবে অথবা Facebook ব্লক করেছে।`;
+		} catch (err) {
+			console.error(err);
+			return message.reply("একটি অজানা সমস্যা হয়েছে। দয়া করে আবার চেষ্টা করুন।");
 		}
-
-		return api.sendMessage(resultMsg, threadID);
-
-	} catch (err) {
-		console.log(err);
-		return api.sendMessage("❌ Kick error!", event.threadID);
 	}
 };
