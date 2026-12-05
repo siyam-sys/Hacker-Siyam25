@@ -1,118 +1,76 @@
-const fs = require("fs-extra");
-const path = require("path");
 const axios = require("axios");
+const fs = require("fs-extra");
+const request = require("request");
 
-const OWNER_CREDIT = "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐";
+module.exports = {
+  config: {
+    name: "pp",
+    version: "1.0.1",
+    author: "𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍",
+    countDown: 3,
+    role: 0,
+    shortDescription: "Facebook প্রোফাইল পিকচার দেখাবে 📸",
+    longDescription: "যেকোনো ইউজারের ফেসবুক প্রোফাইল পিকচার দেখা যাবে (নিজে, রিপ্লাই বা লিংক থেকে)।",
+    category: "media",
+    guide: {
+      en: "{pn} [reply/@mention/link]"
+    }
+  },
 
-function creditOk() {
-  return module.exports.config.credits === OWNER_CREDIT;
-}
+  onStart: async function ({ api, event, args, usersData }) {
+    const cachePath = __dirname + "/cache/profile.png";
 
-module.exports.config = {
-  name: "pp",
-  version: "1.3.0",
-  hasPermssion: 0,
-  credits: "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐",
-  description: "Show Facebook profile picture and info",
-  commandCategory: "Info",
-  usages: "pp (reply / mention / UID)",
-  cooldowns: 5,
-  dependencies: {
-    "fs-extra": "",
-    "axios": ""
-  }
-};
-
-module.exports.onLoad = function () {
-  if (!creditOk()) console.log("❌ [pp] Credit was changed, command disabled.");
-};
-
-async function getImage(uid, fallbackUrl) {
-  const urls = [
-    `https://graph.facebook.com/${uid}/picture?width=1080&height=1080&access_token=6628568379%7Cc1e620fa708a1d5696fb991c1bde5662`,
-    `https://graph.facebook.com/${uid}/picture?width=720&height=720`,
-    fallbackUrl
-  ].filter(Boolean);
-
-  for (const url of urls) {
     try {
-      const res = await axios.get(url, {
-        responseType: "arraybuffer",
-        timeout: 15000,
-        maxRedirects: 5,
-        headers: { "User-Agent": "Mozilla/5.0" }
-      });
-      const type = String(res.headers["content-type"] || "");
-      if (type.startsWith("image/") && res.data.length > 1000) {
-        return Buffer.from(res.data);
+      let uid;
+
+      
+      if (event.type === "message_reply") {
+        uid = event.messageReply.senderID;
       }
-    } catch (e) {}
-  }
-  return null;
-}
 
-module.exports.run = async function ({ api, event, args }) {
-  const { threadID, messageID, senderID, messageReply, mentions } = event;
+      
+      else if (Object.keys(event.mentions || {}).length > 0) {
+        uid = Object.keys(event.mentions)[0];
+      }
 
-  // 🔒 Credit lock
-  if (!creditOk()) {
-    return api.sendMessage("⛔ Credit was changed! Command disabled.", threadID, messageID);
-  }
+      
+      else if (args[0] && args[0].includes(".com/")) {
+        const resID = await api.getUID(args[0]);
+        uid = resID;
+      }
 
-  let uid = String(senderID);
-  if (messageReply && messageReply.senderID) {
-    uid = String(messageReply.senderID);
-  } else if (mentions && Object.keys(mentions).length > 0) {
-    uid = String(Object.keys(mentions)[0]);
-  } else if (args[0] && /^\d{5,}$/.test(args[0])) {
-    uid = String(args[0]);
-  }
+      
+      else {
+        uid = event.senderID;
+      }
 
-  const imgPath = path.join(__dirname, "cache", `pp_${uid}_${Date.now()}.jpg`);
+      const name = await usersData.getName(uid);
 
-  try {
-    const info = await new Promise((resolve, reject) => {
-      api.getUserInfo(uid, (err, data) => (err ? reject(err) : resolve(data)));
-    });
+      const imageUrl = `https://graph.facebook.com/${uid}/picture?height=1500&width=1500&access_token=6628568379%7Cc1e620fa708a1d5696fb991c1bde5662`;
 
-    const u = info && info[uid];
-    if (!u) return api.sendMessage("❌ User info not found.", threadID, messageID);
+      const callback = () => {
+        api.sendMessage(
+          {
+            body: `» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑\n───────────────\n» 📸 𝗣𝗥𝗢𝗙𝗜𝗟𝗘 𝗣𝗜𝗖𝗧𝗨𝗥𝗘\n» 👤 ${name}\n» 🆔 ${uid}\n» 🌸 আপনার পিকচার!\n───────────────\n» 🧚‍♀️𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`,
+            attachment: fs.createReadStream(cachePath)
+          },
+          event.threadID,
+          () => fs.unlinkSync(cachePath),
+          event.messageID
+        );
+      };
 
-    const name = u.name || "Unknown";
-    const link = `https://facebook.com/${uid}`;
+      request(encodeURI(imageUrl))
+        .pipe(fs.createWriteStream(cachePath))
+        .on("close", callback);
 
-    let buffer = await getImage(uid, u.thumbSrc);
-    if (!buffer) return api.sendMessage("❌ Picture not found.", threadID, messageID);
-
-    // Optional sharpen (works only if sharp is installed)
-    try {
-      const sharp = require("sharp");
-      buffer = await sharp(buffer)
-        .resize(2160, 2160, { fit: "inside", kernel: "lanczos3" })
-        .sharpen()
-        .jpeg({ quality: 95 })
-        .toBuffer();
-    } catch (e) {}
-
-    fs.ensureDirSync(path.dirname(imgPath));
-    fs.writeFileSync(imgPath, buffer);
-
-    const body =
-`🖼️ 𝗣𝗥𝗢𝗙𝗜𝗟𝗘 𝗣𝗜𝗖
-👤 ${name}
-🆔 ${uid}
-🔗 ${link}
-👑 乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐`;
-
-    return api.sendMessage(
-      { body, attachment: fs.createReadStream(imgPath) },
-      threadID,
-      () => fs.removeSync(imgPath),
-      messageID
-    );
-  } catch (e) {
-    console.log("pp error:", e);
-    if (fs.existsSync(imgPath)) fs.removeSync(imgPath);
-    return api.sendMessage("❌ Something went wrong.", threadID, messageID);
+    } catch (err) {
+      console.error(err);
+      api.sendMessage(
+        "» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑\n───────────────\n» ⚠️ 𝗘𝗥𝗥𝗢𝗥\n» ❌ কিছু একটা সমস্যা হয়েছে!\n» 🔄 অনুগ্রহ করে আবার চেষ্টা করুন।\n───────────────\n» 🧚‍♀️𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧", 
+        event.threadID, 
+        event.messageID
+      );
+    }
   }
 };
