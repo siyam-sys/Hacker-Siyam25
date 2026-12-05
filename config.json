@@ -1,32 +1,32 @@
 {
-    "╔═ 𝙲𝚁𝙴𝙳𝙸𝚃 ═╗": "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐",
+    "⚝─⭒ 𝙲𝚁𝙴𝙳𝙸𝚃 ⭒─⚝": "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐",
     "Author": "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐",
     "version": "3.0.0",
     "language": "en",
-    "╔═ 𝙱𝙾𝚃 ═╗": "",
-    "BOTNAME": "⎯꯭𓆩꯭𝆺𝅥😽ꤪ𝐉⃞𝆠፝֟𝐔⃞𝆠፝֟𝐈ꜛ國࿐",
-    "BOTADMINNAME": "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐",
+    "⚝─⭒ 𝙱𝙾𝚃 ⭒─⚝": "",
+    "BOTNAME": "⚝─⭒[ , ]⭒─⚝🧚‍♀️𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧",
+    "BOTADMINNAME": "𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍",
     "PREFIX": "#",
     "usePrefix": true,
     "FB_EMAIL": "",   "// 👈 এখানে তোমার জিমেল অথবা নম্বর দাও": "",
     "FB_PASSWORD": "",   "// 👈 এখানে তোমার পাসওয়ার্ড দাও — দিলে বট নিজে লগইন করে অটো কুকি নেবে": "",
     "FB_TOTP_SECRET": "",
     "FB_KEEP_UPTIME_ON_LOGOUT": true,
-    "FB_COOKIE_TG_BACKUP": false,   "// 👈 false = কুকি টেলিগ্রামে কখনো যায় না (নিরাপদ). true দিলেও শুধু প্রাইভেট চ্যাটে যাবে, গ্রুপে নয়": "",
+    "FB_COOKIE_TG_BACKUP": true,   "// 👈 false = কুকি টেলিগ্রামে কখনো যায় না (নিরাপদ). true দিলেও শুধু প্রাইভেট চ্যাটে যাবে, গ্রুপে নয়": "",
     "APPSTATEPATH": "appstate.json",
-    "╔═ 𝙰𝙳𝙼𝙸𝙽 ═╗": "",
+    "⚝─⭒ 𝙰𝙳𝙼𝙸𝙽 ⭒─⚝": "",
     "ADMINBOT": [
-        "61596782829090",
+        "61581122684103",
         "22222222222222",
         "33333333333333"
     ],
-    "╔═ 𝙳𝙴𝚅 ═╗": "",
+    "⚝─⭒ 𝙳𝙴𝚅 ⭒─⚝": "",
     "DEVELOPER": [
-        "44444444444444",
+        "61581122684103",
         "55555555555555",
         "66666666666666"
     ],
-    "╔═ 𝚂𝙴𝚃 ═╗": "",
+    "⚝─⭒ 𝚂𝙴𝚃 ⭒─⚝": "",
     "adminOnly": false,
     "allowInbox": true,
     "autoSent": true,
@@ -35,7 +35,7 @@
     "notiGroup": true,
     "NOTIFICATION": true,
     "DeveloperMode": false,
-    "╔═ 𝙵𝙲𝙰 ═╗": "",
+    "⚝─⭒ 𝙵𝙲𝙰 ⭒─⚝": "",
     "FCAOption": {
         "selfListen": false,
         "listenEvents": true,
@@ -46,7 +46,7 @@
         "enableTypingIndicator": true,
         "typingDuration": 100
     },
-    "╔═ 𝙻𝙾𝙶𝙸𝙽 ═╗": "",
+    "⚝─⭒ 𝙻𝙾𝙶𝙸𝙽 ⭒─⚝": "",
     "Login": {
         "autoRetryLogin": true,
         "maxLoginRetries": 100,
@@ -57,18 +57,18 @@
         "persistAppState": true,
         "backupAppState": true
     },
-    "╔═ 𝙳𝙱 ═╗": "",
+    "⚝─⭒ 𝙳𝙱 ⭒─⚝": "",
     "DATABASE": {
         "sqlite": {
             "storage": "../data/data.sqlite"
         }
     },
-    "╔═ 𝙾𝙵𝙵 ═╗": "",
+    "⚝─⭒ 𝙾𝙵𝙵 ⭒─⚝": "",
     "commandDisabled": [],
     "eventDisabled": [],
-    "╚═ 𝙴𝙽𝙳 ═╝": "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐",
+    "⚝─⭒ 𝙴𝙽𝙳 ⭒─⚝": "𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍",
     "siyam_ALERT": {
-        "TG_TOKEN": "9139388645:AAGWEboq4vpIsUYznSTuur2P1ctrAgb4gy4",   "// 👈 এখানে বট ফাদারের টোকেন দাও": "",
-        "TG_CHAT": "6901736320",   "// 👈 এখানে তোমার টেলিগ্রাম ইউজার আইডি (Chat ID) দাও": ""
+        "TG_TOKEN": "8871276803:AAHWDAIqtnt1f5v54h-fdIGWgg4lypjZTks",   "// 👈 এখানে বট ফাদারের টোকেন দাও": "",
+        "TG_CHAT": "8442705758",   "// 👈 এখানে তোমার টেলিগ্রাম ইউজার আইডি (Chat ID) দাও": ""
     }
 }
