@@ -2,97 +2,61 @@ const axios = require("axios");
 const fs = require("fs-extra");
 const path = require("path");
 
-module.exports.config = {
-  name: "kiss",
-  version: "1.0.0",
-  hasPermssion: 0,
-  credits: "SHAHADAT SAHU", //please don't change credit
-  description: "Generate a couple kiss image using sender and target Facebook UID via Avatar Canvas API",
-  commandCategory: "banner",
-  usePrefix: true,
-  usages: "[@mention | reply]",
-  cooldowns: 5,
-  dependencies: {
-    "axios": "",
-    "fs-extra": "",
-    "path": ""
-  }
-};
+module.exports = {
+  config: {
+    name: "kiss",
+    aliases: ["kis"],
+    version: "1.0",
+    author: "𝐑𝐉_𝐒𝐈𝐘𝐀𝐌",
+    countDown: 5,
+    role: 0,
+    description: "Send a kiss gif to the mentioned user",
+    category: "love",
+  },
 
-module.exports.run = async function ({ event, api }) {
-  const { threadID, messageID, senderID, mentions, messageReply } = event;
+  onStart: async function ({ message, event }) {
+    try {
+      const mentions = Object.keys(event.mentions);
 
-  let targetID = null;
+      if (!mentions.length) {
+        return message.reply("༻﹡﹡﹡﹡﹡﹡﹡༺\n\n𝗣𝗹𝗲𝗮𝘀𝗲 𝘁𝗮𝗴 𝗼𝗻𝗲 𝗽𝗲𝗿𝘀𝗼𝗻 ❗\n\n༻﹡﹡﹡﹡﹡﹡﹡༺");
+      }
 
-  if (mentions && Object.keys(mentions).length > 0) {
-    targetID = Object.keys(mentions)[0];
-  } else if (messageReply && messageReply.senderID) {
-    targetID = messageReply.senderID;
-  }
+      const userID = mentions[0];
+      const tagName = event.mentions[userID].replace("@", "");
 
-  if (!targetID) {
-    return api.sendMessage(
-      "Please reply or mention someone......",
-      threadID,
-      messageID
-    );
-  }
+      const kissGifs = [
+        "https://i.postimg.cc/yxDKkJyH/02d4453f3eb0a76a87148433395b3ec3.gif",
+        "https://i.postimg.cc/nLTf2Kdx/1483589602-6b6484adddd5d3e70b9eaaaccdf6867e.gif",
+        "https://i.postimg.cc/Wpyjxnsb/574fcc797b21e-1533876813029926506824.gif",
+        "https://i.postimg.cc/xdsT8SVL/kiss-anime.gif",
+      ];
 
-  try {
-    const apiList = await axios.get(
-      "https://raw.githubusercontent.com/shahadat-sahu/SAHU-API/refs/heads/main/SAHU-API.json"
-    );
+      const randomGif = kissGifs[Math.floor(Math.random() * kissGifs.length)];
 
-    const AVATAR_CANVAS_API = apiList.data.AvatarCanvas;
+    
+      const cacheDir = path.join(__dirname, "cache");
+      if (!fs.existsSync(cacheDir)) fs.mkdirSync(cacheDir, { recursive: true });
 
-    const res = await axios.post(
-      `${AVATAR_CANVAS_API}/api`,
-      {
-        cmd: "kiss",
-        senderID,
-        targetID
-      },
-      { responseType: "arraybuffer", timeout: 30000 }
-    );
+      const gifPath = path.join(cacheDir, `kiss_${Date.now()}.gif`);
 
-    const imgPath = path.join(
-      __dirname,
-      "cache",
-      `kiss_${senderID}_${targetID}.png`
-    );
+      
+      const response = await axios.get(randomGif, { responseType: "arraybuffer" });
+      fs.writeFileSync(gifPath, Buffer.from(response.data, "binary"));
 
-    fs.writeFileSync(imgPath, res.data);
+      
+      await message.reply({
+        body: `⚝──⭒─⭑─⭒──⚝\n\n@${tagName}, 𝐁𝐚𝐞 𝐠𝐢𝐯𝐞 𝐦𝐞 𝐚 𝐬𝐰𝐞𝐞𝐭 𝐤𝐢𝐬𝐬 💞\n\n⚝──⭒─⭑─⭒──⚝`,
+        mentions: [{ tag: tagName, id: userID }],
+        attachment: fs.createReadStream(gifPath),
+      });
 
-    const captions = [
-      "কারণে অকারণে প্রতিদিন নিয়ম করে, তোমার মায়াতে জড়িয়ে পড়ছি আমি বারেবার!🌷",
-      "তোমাকে কেন ভালোবাসি তার কোন বিশেষ কারণ আমার জানা নাই! কিন্তু তোমার কাছে সারাজীবন থেকে যাওয়ার হাজারটা কারণ আমার কাছে আছে!💚",
-      "তোমার সাথে কাটানো সময়গুলোর কথা চিন্তা করলে মনে হয়, এই এক জনম তোমার সাথে অনেক কম সময়!😘",
-      "প্রিয় তুমি কি আমার জীবনের সেই গল্প হবে? যেই গল্পের শুরু থাকবে, কিন্তু কোনো শেষ থাকবে না!♥️",
-      "তুমি পাশে থাকলে সবকিছু সুন্দর মনে হয়, জীবন যেন একটা মধুর কবিতায় রূপ নেয়!😍",
-      "তোমাকে ছাড়া জীবনটা অসম্পূর্ণ, তুমি আমার ভালোবাসার পূর্ণতা!🧡",
-      "তুমি আমার স্বপ্ন, তুমি আমার জীবনের প্রতিটি সুন্দর মুহূর্ত!🌻",
-      "আমার চোখে তোমার অস্থিত্ব খোঁজতে এসোনা, হারিয়ে যাবে! কেননা আমার পুরোটা-জুরেই তোমারই নির্বাক আনাগোনা!🌺",
-      "তোমাতে শুরু তোমাতেই শেষ, তুমি না থাকলে আমাদের গল্প এখানেই শেষ!😘",
-      "ভালোবাসা যদি কোনো অনুভূতি হয়, তাহলে তোমার প্রতি আমার অনুভূতি পৃথিবীর সেরা অনুভূতি।🌻ღ🌺"
-    ];
+      
+      fs.unlinkSync(gifPath);
 
-    const caption = captions[Math.floor(Math.random() * captions.length)];
-
-    return api.sendMessage(
-      {
-        body: caption,
-        attachment: fs.createReadStream(imgPath)
-      },
-      threadID,
-      () => fs.unlinkSync(imgPath),
-      messageID
-    );
-
-  } catch {
-    return api.sendMessage(
-      "API Error Call Boss SAHU",
-      threadID,
-      messageID
-    );
-  }
+    } catch (err) {
+      console.error("Kiss command error:", err);
+      return message.reply(`❌ Error: ${err.message}`);
+    }
+  },
 };
